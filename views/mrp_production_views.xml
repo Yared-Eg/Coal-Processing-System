@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================= -->
+    <!--  MANUFACTURING ORDER - FORM VIEW (COAL)       -->
+    <!-- ============================================= -->
+    <record id="view_mrp_production_form_coal" model="ir.ui.view">
+        <field name="name">mrp.production.form.coal</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+
+            <!-- COAL GRADE (NOW AUTO-DETECTED FROM PRODUCT) -->
+            <xpath expr="//field[@name='product_id']" position="before">
+                <field name="x_coal_grade" invisible="1"/>
+            </xpath>
+
+
+
+            <!-- STAT BUTTONS -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_samples" type="object" class="oe_stat_button" icon="fa-flask">
+                    <field name="sample_count" widget="statinfo" string="Samples"/>
+                </button>
+                <button name="action_view_finished_lots" type="object" class="oe_stat_button" icon="fa-cubes"
+                        invisible="x_finished_lot_count == 0">
+                    <field name="x_finished_lot_count" widget="statinfo" string="Finished Lots"/>
+                </button>
+                <button name="action_view_weighbridge" type="object" class="oe_stat_button" icon="fa-truck">
+                    <field name="x_weighbridge_count" widget="statinfo" string="Weighbridge"/>
+                </button>
+            </xpath>
+
+
+
+
+
+
+
+            <!-- ================================================ -->
+            <!--  RAW MATERIALS TAB                                -->
+            <!-- ================================================ -->
+            <xpath expr="//page[@name='components']" position="before">
+                <!-- Raw Material Selection (changes based on Coal Grade) -->
+                <page string="Raw Materials" name="raw_coal_selection">
+
+
+                    <!-- GRADE A: Select from Raw Coal stock lots -->
+                    <group invisible="x_coal_grade != 'grade_a'" string="Raw Coal Lot (Grade A)">
+                        <group>
+                            <field name="x_raw_coal_lot_id" string="Select Source Lot"
+                                   options="{'no_create': True, 'no_create_edit': True}"
+                                   context="{'show_supplier': True}"/>
+                            <field name="x_lot_physical_qty" string="Current Lot Balance (MT)" readonly="1" class="fw-bold text-info"/>
+                            
+                            <separator string="Lot Details"/>
+                            <field name="x_lot_supplier_name" string="Supplier" readonly="1"/>
+                            <field name="x_lot_quality_state" string="QC Status" widget="badge"
+                                   decoration-success="x_lot_quality_state == 'passed'"
+                                   decoration-warning="x_lot_quality_state == 'override'"
+                                   decoration-danger="x_lot_quality_state == 'failed'"
+                                   decoration-muted="x_lot_quality_state == 'pending'"/>
+                        </group>
+                        <group string="Quality Parameters">
+                            <field name="x_lot_gcv_ar" string="GCV (AR)" readonly="1"/>
+                            <field name="x_lot_moisture" string="Moisture %" readonly="1"/>
+                            <field name="x_lot_ash" string="Ash %" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <!-- GRADE B: Select from Primary Reject stock lots ONLY -->
+                    <group invisible="x_coal_grade != 'grade_b'" string="Primary Reject Lot (Grade B)">
+                        <group>
+                            <field name="x_reject_lot_id" string="Select Reject Lot"
+                                   options="{'no_create': True, 'no_create_edit': True}"/>
+                            <field name="x_reject_lot_physical_qty" string="Current Reject Balance (MT)" readonly="1" class="fw-bold text-info"/>
+                        </group>
+                        <group string="Traceability">
+                            <field name="x_reject_source_mo_name" string="Source MO" readonly="1"/>
+                            <field name="x_reject_source_supplier" string="Original Supplier" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <!-- No grade selected: Guidance Message (Always visible if empty) -->
+                    <group invisible="x_coal_grade" name="grade_not_selected_guide">
+                        <div class="alert alert-info" role="alert" style="margin-bottom:0px;">
+                            <i class="fa fa-info-circle mr-2"/>
+                            Please select a <strong>Finished Product</strong> (e.g., Grade A Coarse) in the header to see available stock lots.
+                        </div>
+                    </group>
+                </page>
+
+                <!-- NEW: COAL OPERATIONS PAGE (Clean Header) -->
+                <page string="Coal Operations" name="coal_operations_details">
+                    <group>
+                        <group string="Shift &amp; Plant Details">
+                            <field name="x_workcenter_id" readonly="1" options="{'no_open': True}"/>
+                            <field name="x_shift"/>
+
+                            <label for="x_qc_state" string="QC Status"/>
+                            <div class="o_row">
+                                <field name="x_qc_state" readonly="1"/>
+                                <button name="action_qc_pass" string="Pass" type="object" class="btn-success btn-sm"
+                                        invisible="x_qc_state != 'requested'" groups="mrp.group_mrp_manager"/>
+                                <button name="action_request_qc" string="Request" type="object" class="btn-secondary btn-sm"
+                                        invisible="state != 'done' or x_qc_state != 'pending'"/>
+                            </div>
+                            <field name="x_production_trigger" widget="radio" options="{'horizontal': true}"/>
+
+                            <field name="x_sale_order_id"
+                                   invisible="x_production_trigger != 'so'"
+                                   options="{'no_create': True}"/>
+                            <field name="x_production_trigger_notes" placeholder="Notes..."/>
+                        </group>
+                        <group string="Output Verification">
+                            <field name="x_weighbridge_validated" string="Weights Confirmed" readonly="1"
+                                   decoration-success="x_weighbridge_validated"
+                                   decoration-warning="not x_weighbridge_validated"/>
+                            <field name="x_weighbridge_ticket" string="Master Ticket #"/>
+                            <button name="action_sync_weighbridge_totals" 
+                                    type="object" 
+                                    string="🔄 Sync Weighed Totals" 
+                                    class="btn-secondary"
+                                    invisible="state == 'done'"/>
+                        </group>
+                        
+                        <group string="Plant Efficiency" name="efficiency_stats">
+                            <field name="x_input_weight" string="Raw Input (MT)" readonly="1"/>
+                            <field name="x_output_reject_qty" string="Reject (Auto-Balance)" force_save="1"/>
+                            <field name="x_total_output_weight" string="Total Output (MT)"/>
+                            <field name="x_process_loss" string="Process Loss (MT)"/>
+                            <field name="x_yield_percent" widget="progressbar" string="Yield %"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+
+            <!-- Ensure standard Components Tab is visible and prioritized -->
+            <xpath expr="//page[@name='components']" position="attributes">
+                <attribute name="invisible">0</attribute>
+            </xpath>
+            <xpath expr="//field[@name='move_raw_ids']/list/field[@name='product_uom_qty']" position="attributes">
+                <attribute name="string">To Consume</attribute>
+                <attribute name="readonly">0</attribute>
+            </xpath>
+            <xpath expr="//field[@name='move_raw_ids']/list/field[@name='quantity']" position="attributes">
+                <attribute name="string">Consumed</attribute>
+                <attribute name="invisible">0</attribute>
+                <attribute name="column_invisible">0</attribute>
+            </xpath>
+            <xpath expr="//field[@name='move_raw_ids']/list/field[@name='lot_ids']" position="attributes">
+                <attribute name="string">Lots</attribute>
+                <attribute name="invisible">0</attribute>
+                <attribute name="column_invisible">0</attribute>
+                <attribute name="widget">many2many_tags</attribute>
+            </xpath>
+
+            <!-- Ensure Standard By-Products (Finished Products) tab is visible -->
+            <xpath expr="//page[@name='finished_products']" position="attributes">
+                <attribute name="invisible">0</attribute>
+                <attribute name="string">Target Outputs (Split)</attribute>
+            </xpath>
+            <xpath expr="//field[@name='move_byproduct_ids']/list/field[@name='product_uom_qty']" position="attributes">
+                <attribute name="string">To Produce (MT)</attribute>
+            </xpath>
+            <xpath expr="//field[@name='move_byproduct_ids']/list/field[@name='quantity']" position="attributes">
+                <attribute name="string">Produced (MT)</attribute>
+                <attribute name="column_invisible">0</attribute>
+            </xpath>
+            <xpath expr="//field[@name='move_byproduct_ids']/list/field[@name='location_dest_id']" position="attributes">
+                <attribute name="string">Output Location</attribute>
+                <attribute name="column_invisible">0</attribute>
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='move_finished_ids']/list/field[@name='location_dest_id']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='location_src_id']" position="attributes">
+                <attribute name="readonly">1</attribute>
+                <attribute name="force_save">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='location_dest_id']" position="attributes">
+                <attribute name="readonly">1</attribute>
+                <attribute name="force_save">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='move_byproduct_ids']/list/field[@name='picked']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+
+            <!-- ================================================ -->
+            <!--  COAL PROCESSING + TIME TRACKING TABS             -->
+            <!-- ================================================ -->
+            <xpath expr="//page[@name='miscellaneous']" position="before">
+
+
+
+                <page string="Time Tracking" name="manufacturing_time">
+                    <div class="oe_button_box" name="time_buttons">
+                        <button name="action_start_production" type="object"
+                                string="Start" class="btn-primary" icon="fa-play"
+                                invisible="x_actual_start"/>
+                        <button name="action_end_production" type="object"
+                                string="Stop" class="btn-success" icon="fa-stop"
+                                invisible="not x_actual_start or x_actual_end"/>
+                    </div>
+                    <group>
+                        <group string="Time">
+                            <field name="x_actual_start" string="Started"/>
+                            <field name="x_actual_end" string="Ended"/>
+                            <field name="x_actual_duration" string="Duration (hrs)" readonly="1"/>
+                            <field name="x_planned_duration" string="Planned (hrs)" readonly="1"/>
+                        </group>
+                        <group string="Performance">
+                            <field name="x_time_efficiency" widget="progressbar" string="Efficiency %"/>
+                            <field name="x_time_variance" string="Variance (hrs)"
+                                   decoration-success="x_time_variance &lt; 0"
+                                   decoration-danger="x_time_variance &gt; 0"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ============================================= -->
+    <!--  LIST VIEW                                     -->
+    <!-- ============================================= -->
+    <record id="view_mrp_production_tree_coal" model="ir.ui.view">
+        <field name="name">mrp.production.tree.coal</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="before">
+                <field name="x_qc_state" string="Production QC" widget="badge" optional="show"
+                       decoration-success="x_qc_state == 'passed'"
+                       decoration-warning="x_qc_state == 'requested'"
+                       decoration-info="x_qc_state == 'pending'"
+                       decoration-danger="x_qc_state == 'failed'"/>
+            </xpath>
+            <xpath expr="//field[@name='product_id']" position="after">
+                <field name="x_coal_grade" string="Grade" optional="show"/>
+                <field name="x_raw_coal_lot_id" string="Source Lot" optional="show"/>
+                <field name="x_lot_supplier_name" string="Supplier" optional="show"/>
+                <field name="x_lot_quality_state" string="Input Material QC" widget="badge" optional="hide"
+                       decoration-success="x_lot_quality_state == 'passed'"
+                       decoration-warning="x_lot_quality_state == 'override'"
+                       decoration-danger="x_lot_quality_state == 'failed'"
+                       decoration-muted="x_lot_quality_state == 'pending'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ============================================= -->
+    <!--  SEARCH VIEW                                   -->
+    <!-- ============================================= -->
+    <record id="view_mrp_production_search_coal" model="ir.ui.view">
+        <field name="name">mrp.production.search.coal</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.view_mrp_production_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter string="Grade A" name="filter_grade_a" domain="[('x_coal_grade', '=', 'grade_a')]"/>
+                <filter string="Grade B" name="filter_grade_b" domain="[('x_coal_grade', '=', 'grade_b')]"/>
+                <separator/>
+                <filter string="Production Started" name="filter_started" domain="[('x_actual_start', '!=', False)]"/>
+                <filter string="Quality Passed (Weighbridge Ready)" name="filter_qc_passed" domain="[('x_qc_state', '=', 'passed'), ('state', '!=', 'done')]"/>
+                <filter string="Completed" name="filter_completed" domain="[('state', '=', 'done')]"/>
+            </xpath>
+            <xpath expr="//group" position="inside">
+                <filter string="Coal Grade" name="group_by_grade" context="{'group_by': 'x_coal_grade'}"/>
+                <filter string="Shift" name="group_by_shift" context="{'group_by': 'x_shift'}"/>
+                <filter string="Supervisor" name="group_by_supervisor" context="{'group_by': 'x_supervisor_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

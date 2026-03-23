@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- ============================================== -->
+        <!-- COAL QUALITY SPECIFICATIONS                    -->
+        <!-- Ethiopian Coal Processing Ltd.                 -->
+        <!-- ============================================== -->
+
+        <!-- ============================================== -->
+        <!-- 1. RAW COAL FEEDSTOCK SPECS                    -->
+        <!-- Analysis Basis: As-Received (AR)               -->
+        <!-- Purpose: Acceptance for Processing             -->
+        <!-- ============================================== -->
+        <record id="spec_rom_gcv" model="coal.quality.spec">
+            <field name="name">GCV - Raw Coal</field>
+            <field name="product_id" ref="product_rom_coal"/>
+            <field name="parameter">gcv</field>
+            <field name="unit">kcal/kg</field>
+            <field name="min_value">2800.0</field>
+            <field name="target_value">3500.0</field>
+            <field name="is_gate_spec">True</field>
+            <field name="analysis_basis">ar</field>
+        </record>
+
+        <record id="spec_rom_ash" model="coal.quality.spec">
+            <field name="name">Ash Content - Raw Coal</field>
+            <field name="product_id" ref="product_rom_coal"/>
+            <field name="parameter">ash</field>
+            <field name="unit">% (mass)</field>
+            <field name="max_value">39.0</field>
+            <field name="target_value">25.0</field>
+            <field name="is_gate_spec">True</field>
+            <field name="analysis_basis">ar</field>
+            <field name="notes">Target Ash ≤ 25%; Rejection limit > 35%</field>
+        </record>
+
+        <record id="spec_rom_moisture" model="coal.quality.spec">
+            <field name="name">Total Moisture - Raw Coal</field>
+            <field name="product_id" ref="product_rom_coal"/>
+            <field name="parameter">moisture</field>
+            <field name="unit">% (mass)</field>
+            <field name="max_value">14.0</field>
+            <field name="target_value">10.0</field>
+            <field name="is_gate_spec">True</field>
+            <field name="analysis_basis">ar</field>
+            <field name="notes">Target Moisture ≤ 10%; Rejection limit > 14.0%</field>
+
+        </record>
+
+        <record id="spec_rom_volatile" model="coal.quality.spec">
+            <field name="name">Volatile Matter - Raw Coal</field>
+            <field name="product_id" ref="product_rom_coal"/>
+            <field name="parameter">volatile</field>
+            <field name="unit">% (mass)</field>
+            <field name="max_value">29.0</field>
+            <field name="is_gate_spec">True</field>
+            <field name="analysis_basis">ar</field>
+        </record>
+
+        <record id="spec_rom_sulfur" model="coal.quality.spec">
+            <field name="name">Total Sulfur - Raw Coal</field>
+            <field name="product_id" ref="product_rom_coal"/>
+            <field name="parameter">sulfur</field>
+            <field name="unit">% (mass)</field>
+            <field name="max_value">2.0</field>
+            <field name="is_gate_spec">True</field>
+            <field name="analysis_basis">ar</field>
+        </record>
+
+        <!-- ============================================== -->
+        <!-- 2. GRADE 1 PREMIUM WASHED COAL SPECS           -->
+        <!-- Analysis Basis: As-Received (AR)               -->
+        <!-- Purpose: Sale / Certification                  -->
+        <!-- ============================================== -->
+        <record id="spec_g1_gcv" model="coal.quality.spec">
+            <field name="name">GCV - Grade A</field>
+            <field name="product_id" ref="product_clean_coal_g1_coarse"/>
+            <field name="parameter">gcv</field>
+            <field name="unit">kcal/kg</field>
+            <field name="min_value">5500.0</field>
+            <field name="is_sale_spec">True</field>
+            <field name="analysis_basis">ar</field>
+        </record>
+
+        <record id="spec_g1_ash" model="coal.quality.spec">
+            <field name="name">Ash Content - Grade A</field>
+            <field name="product_id" ref="product_clean_coal_g1_coarse"/>
+            <field name="parameter">ash</field>
+            <field name="unit">% (mass)</field>
+            <field name="max_value">20.0</field>
+            <field name="is_sale_spec">True</field>
+            <field name="analysis_basis">ar</field>
+        </record>
+
+        <record id="spec_g1_moisture" model="coal.quality.spec">
+            <field name="name">Total Moisture - Grade A</field>
+            <field name="product_id" ref="product_clean_coal_g1_coarse"/>
+            <field name="parameter">moisture</field>
+            <field name="unit">% (mass)</field>
+            <field name="max_value">16.0</field>
+            <field name="is_sale_spec">True</field>
+            <field name="analysis_basis">ar</field>
+        </record>
+
+        <record id="spec_g1_volatile" model="coal.quality.spec">
+            <field name="name">Volatile Matter - Grade A</field>
+            <field name="product_id" ref="product_clean_coal_g1_coarse"/>
+            <field name="parameter">volatile</field>
+            <field name="unit">% (mass)</field>
+            <field name="max_value">40.0</field>
+            <field name="is_sale_spec">True</field>
+            <field name="analysis_basis">ar</field>
+        </record>
+
+        <record id="spec_g1_sulfur" model="coal.quality.spec">
+            <field name="name">Total Sulfur - Grade A</field>
+            <field name="product_id" ref="product_clean_coal_g1_coarse"/>
+            <field name="parameter">sulfur</field>
+            <field name="unit">% (mass)</field>
+            <field name="max_value">1.0</field>
+            <field name="is_sale_spec">True</field>
+            <field name="analysis_basis">ar</field>
+        </record>
+
+        <!-- GRADE A FINE SPECS -->
+        <record id="spec_g1_fine_gcv" model="coal.quality.spec">
+            <field name="name">GCV - Grade A (Fine)</field>
+            <field name="product_id" ref="product_clean_coal_g1_fine"/>
+            <field name="parameter">gcv</field>
+            <field name="unit">kcal/kg</field>
+            <field name="min_value">5500.0</field>
+            <field name="is_sale_spec">True</field>
+            <field name="analysis_basis">ar</field>
+        </record>
+
+        <record id="spec_g1_fine_ash" model="coal.quality.spec">
+            <field name="name">Ash Content - Grade A (Fine)</field>
+            <field name="product_id" ref="product_clean_coal_g1_fine"/>
+            <field name="parameter">ash</field>
+            <field name="unit">% (mass)</field>
+            <field name="max_value">20.0</field>
+            <field name="is_sale_spec">True</field>
+            <field name="analysis_basis">ar</field>
+        </record>
+
+        <record id="spec_g1_fine_moisture" model="coal.quality.spec">
+            <field name="name">Total Moisture - Grade A (Fine)</field>
+            <field name="product_id" ref="product_clean_coal_g1_fine"/>
+            <field name="parameter">moisture</field>
+            <field name="unit">% (mass)</field>
+            <field name="max_value">16.0</field>
+            <field name="is_sale_spec">True</field>
+            <field name="analysis_basis">ar</field>
+        </record>
+
+        <record id="spec_g1_fine_volatile" model="coal.quality.spec">
+            <field name="name">Volatile Matter - Grade A (Fine)</field>
+            <field name="product_id" ref="product_clean_coal_g1_fine"/>
+            <field name="parameter">volatile</field>
+            <field name="unit">% (mass)</field>
+            <field name="max_value">40.0</field>
+            <field name="is_sale_spec">True</field>
+            <field name="analysis_basis">ar</field>
+        </record>
+
+        <record id="spec_g1_fine_sulfur" model="coal.quality.spec">
+            <field name="name">Total Sulfur - Grade A (Fine)</field>
+            <field name="product_id" ref="product_clean_coal_g1_fine"/>
+            <field name="parameter">sulfur</field>
+            <field name="unit">% (mass)</field>
+            <field name="max_value">1.0</field>
+            <field name="is_sale_spec">True</field>
+            <field name="analysis_basis">ar</field>
+        </record>
+
+
+        <record id="spec_g1_sulfur" model="coal.quality.spec">
+            <field name="name">Total Sulfur - Grade A</field>
+            <field name="product_id" ref="product_clean_coal_g1_coarse"/>
+            <field name="parameter">sulfur</field>
+            <field name="unit">% (mass)</field>
+            <field name="max_value">1.0</field>
+            <field name="is_sale_spec">True</field>
+            <field name="analysis_basis">ar</field>
+        </record>
+
+        <record id="spec_g1_topsize" model="coal.quality.spec">
+            <field name="name">Nominal Top Size - Grade A</field>
+            <field name="product_id" ref="product_clean_coal_g1_coarse"/>
+            <field name="parameter">topsize</field>
+            <field name="unit">mm</field>
+            <field name="max_value">30.0</field>
+            <field name="is_sale_spec">True</field>
+            <field name="analysis_basis">ar</field>
+        </record>
+
+        <!-- ============================================== -->
+        <!-- 3. GRADE 2 STANDARD WASHED COAL SPECS          -->
+        <!-- Analysis Basis: As-Received (AR)               -->
+        <!-- Purpose: Sale / Certification                  -->
+        <!-- ============================================== -->
+        <record id="spec_g2_gcv" model="coal.quality.spec">
+            <field name="name">GCV - Grade B</field>
+            <field name="product_id" ref="product_clean_coal_g2_coarse"/>
+            <field name="parameter">gcv</field>
+            <field name="unit">kcal/kg</field>
+            <field name="min_value">3500.0</field>
+            <field name="is_sale_spec">True</field>
+            <field name="analysis_basis">ar</field>
+        </record>
+
+        <record id="spec_g2_ash" model="coal.quality.spec">
+            <field name="name">Ash Content - Grade B</field>
+            <field name="product_id" ref="product_clean_coal_g2_coarse"/>
+            <field name="parameter">ash</field>
+            <field name="unit">% (mass)</field>
+            <field name="max_value">20.0</field>
+            <field name="is_sale_spec">True</field>
+            <field name="analysis_basis">ar</field>
+        </record>
+
+        <record id="spec_g2_moisture" model="coal.quality.spec">
+            <field name="name">Total Moisture - Grade B</field>
+            <field name="product_id" ref="product_clean_coal_g2_coarse"/>
+            <field name="parameter">moisture</field>
+            <field name="unit">% (mass)</field>
+            <field name="max_value">16.0</field>
+            <field name="is_sale_spec">True</field>
+            <field name="analysis_basis">ar</field>
+        </record>
+
+        <record id="spec_g2_volatile" model="coal.quality.spec">
+            <field name="name">Volatile Matter - Grade B</field>
+            <field name="product_id" ref="product_clean_coal_g2_coarse"/>
+            <field name="parameter">volatile</field>
+            <field name="unit">% (mass)</field>
+            <field name="max_value">40.0</field>
+            <field name="is_sale_spec">True</field>
+            <field name="analysis_basis">ar</field>
+        </record>
+
+        <record id="spec_g2_sulfur" model="coal.quality.spec">
+            <field name="name">Total Sulfur - Grade B</field>
+            <field name="product_id" ref="product_clean_coal_g2_coarse"/>
+            <field name="parameter">sulfur</field>
+            <field name="unit">% (mass)</field>
+            <field name="max_value">1.0</field>
+            <field name="is_sale_spec">True</field>
+            <field name="analysis_basis">ar</field>
+        </record>
+
+        <!-- GRADE B FINE SPECS -->
+        <record id="spec_g2_fine_gcv" model="coal.quality.spec">
+            <field name="name">GCV - Grade B (Fine)</field>
+            <field name="product_id" ref="product_clean_coal_g2_fine"/>
+            <field name="parameter">gcv</field>
+            <field name="unit">kcal/kg</field>
+            <field name="min_value">3500.0</field>
+            <field name="is_sale_spec">True</field>
+            <field name="analysis_basis">ar</field>
+        </record>
+
+        <record id="spec_g2_fine_ash" model="coal.quality.spec">
+            <field name="name">Ash Content - Grade B (Fine)</field>
+            <field name="product_id" ref="product_clean_coal_g2_fine"/>
+            <field name="parameter">ash</field>
+            <field name="unit">% (mass)</field>
+            <field name="max_value">20.0</field>
+            <field name="is_sale_spec">True</field>
+            <field name="analysis_basis">ar</field>
+        </record>
+
+        <record id="spec_g2_fine_moisture" model="coal.quality.spec">
+            <field name="name">Total Moisture - Grade B (Fine)</field>
+            <field name="product_id" ref="product_clean_coal_g2_fine"/>
+            <field name="parameter">moisture</field>
+            <field name="unit">% (mass)</field>
+            <field name="max_value">16.0</field>
+            <field name="is_sale_spec">True</field>
+            <field name="analysis_basis">ar</field>
+        </record>
+
+        <record id="spec_g2_fine_volatile" model="coal.quality.spec">
+            <field name="name">Volatile Matter - Grade B (Fine)</field>
+            <field name="product_id" ref="product_clean_coal_g2_fine"/>
+            <field name="parameter">volatile</field>
+            <field name="unit">% (mass)</field>
+            <field name="max_value">40.0</field>
+            <field name="is_sale_spec">True</field>
+            <field name="analysis_basis">ar</field>
+        </record>
+
+        <record id="spec_g2_fine_sulfur" model="coal.quality.spec">
+            <field name="name">Total Sulfur - Grade B (Fine)</field>
+            <field name="product_id" ref="product_clean_coal_g2_fine"/>
+            <field name="parameter">sulfur</field>
+            <field name="unit">% (mass)</field>
+            <field name="max_value">1.0</field>
+            <field name="is_sale_spec">True</field>
+            <field name="analysis_basis">ar</field>
+        </record>
+
+
+        <!-- ============================================== -->
+        <!-- 4. COAL REJECTS / WASHERY LOSS SPECS           -->
+        <!-- Analysis Basis: Informational (AR)             -->
+        <!-- Purpose: Yield & Loss Tracking (Not for Sale)  -->
+        <!-- ============================================== -->
+        <record id="spec_reject_gcv" model="coal.quality.spec">
+            <field name="name">GCV - Primary Rejects (WIP)</field>
+            <field name="product_id" ref="product_primary_reject_wip"/>
+            <field name="parameter">gcv</field>
+            <field name="unit">kcal/kg</field>
+            <field name="max_value">3500.0</field>
+            <field name="is_informational">True</field>
+            <field name="analysis_basis">ar</field>
+        </record>
+
+        <record id="spec_reject_ash" model="coal.quality.spec">
+            <field name="name">Ash Content - Primary Rejects (WIP)</field>
+            <field name="product_id" ref="product_primary_reject_wip"/>
+            <field name="parameter">ash</field>
+            <field name="unit">% (mass)</field>
+            <field name="min_value">20.0</field>
+            <field name="is_informational">True</field>
+            <field name="analysis_basis">ar</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================== -->
+    <!-- PURCHASE ORDER - QUALITY SPECIFICATIONS        -->
+    <!-- ============================================== -->
+
+    <!-- Purchase Order Form View Extension -->
+    <record id="view_purchase_order_coal_form" model="ir.ui.view">
+        <field name="name">purchase.order.coal.form</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Add Quality Specifications Tab -->
+            <xpath expr="//page[@name='purchase_delivery_invoice']" position="after">
+                <page string="Quality Specifications" name="coal_quality_specs">
+                    <group>
+                        <group string="Transaction Details">
+                            <field name="transaction_type"/>
+                            <field name="agreement_ref"/>
+                            <field name="lab_authority"/>
+                            <field name="delivery_location_id"/>
+                        </group>
+                        <group string="Quality Status">
+                            <field name="quality_status" widget="badge" 
+                                   decoration-success="quality_status == 'approved'"
+                                   decoration-danger="quality_status == 'rejected'"
+                                   decoration-warning="quality_status == 'pending'"/>
+                            <field name="quality_approved_by" readonly="1"/>
+                            <field name="quality_approved_date" readonly="1"/>
+                            <field name="bill_created" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Coal Quality Parameters (As-Received Basis)">
+                        <group string="Ash &amp; GCV">
+                            <field name="gcv_base" string="GCV Base (Typical)"/>
+                            <field name="gcv_rejection_limit" string="GCV Rejection"/>
+                            <field name="ash_typical" string="Ash Typical (%)"/>
+                            <field name="ash_reject_limit" string="Ash Reject Limit (%)"/>
+                        </group>
+                        <group string="Moisture &amp; Others">
+                            <field name="moisture_typical" string="Moisture Typical (%)"/>
+                            <field name="moisture_reject_limit" string="Moisture Reject Limit (%)"/>
+                            <field name="volatile_max" string="Volatile Max (%)"/>
+                            <field name="sulfur_max" string="Sulfur Max (%)"/>
+                            <field name="top_size_max" string="Top Size Max (mm)"/>
+                        </group>
+                    </group>
+
+                    <group invisible="quality_status != 'pending'" string="Quality Actions">
+                        <button name="action_approve_quality" 
+                                type="object" 
+                                string="✓ Approve Quality &amp; Create Bill" 
+                                class="btn-success"
+                                confirm="This will approve the quality and create a vendor bill. Continue?"/>
+                        <button name="action_reject_quality" 
+                                type="object" 
+                                string="✗ Reject Quality" 
+                                class="btn-danger"
+                                confirm="This will reject the quality. No bill will be created. Continue?"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Purchase Order List View - Add Quality Status -->
+    <record id="view_purchase_order_coal_tree" model="ir.ui.view">
+        <field name="name">purchase.order.coal.tree</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='amount_total']" position="after">
+                <field name="quality_status" widget="badge" 
+                       decoration-success="quality_status == 'approved'"
+                       decoration-danger="quality_status == 'rejected'"
+                       decoration-warning="quality_status == 'pending'"
+                       optional="show"/>
+                <field name="transaction_type" optional="hide"/>
+                <field name="agreement_ref" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- GLOBAL FIX: Remove Dashboard JS Class from standard Odoo view -->
+    <record id="view_purchase_order_kpis_coal_fix" model="ir.ui.view">
+        <field name="name">purchase.order.inherit.purchase.order.list</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_kpis_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="js_class"></attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_purchase_order_kanban_coal_fix" model="ir.ui.view">
+        <field name="name">purchase.order.kanban.coal.fix</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.view_purchase_order_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="js_class"></attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- RFQ Action Override - Strict Standard View -->
+    <record id="purchase.purchase_rfq" model="ir.actions.act_window">
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="purchase.purchase_order_tree"/>
+    </record>
+
+    <!-- Purchase Order Action Override - Strict Standard View -->
+    <record id="purchase.purchase_form_action" model="ir.actions.act_window">
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="purchase.purchase_order_tree"/>
+    </record>
+
+</odoo>

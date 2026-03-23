@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- FORM VIEW -->
+   <record id="view_stock_lot_form_coal" model="ir.ui.view">
+        <field name="name">stock.lot.form.coal</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_form"/>
+        <field name="arch" type="xml">
+            <!-- REMOVED: Old "Release to Stock" button. Stock release is now handled by FGR (coal.finished.receipt) -->
+            
+            <!-- Smart Buttons for Traceability -->
+            <div name="button_box" position="inside">
+                <!-- Source Lot Button (for finished products) -->
+                <button name="action_view_source_lot" type="object" 
+                        class="oe_stat_button" icon="fa-arrow-left"
+                        invisible="not x_source_lot_id">
+                    <field name="x_source_lot_name" widget="statinfo" string="Source Lot"/>
+                </button>
+                <!-- Derived Lots Button (for raw coal) -->
+                <button name="action_view_derived_lots" type="object" 
+                        class="oe_stat_button" icon="fa-arrow-right"
+                        invisible="x_derived_lot_count == 0">
+                    <field name="x_derived_lot_count" widget="statinfo" string="Derived Lots"/>
+                </button>
+                <!-- Production Order Button -->
+                <button name="action_view_production" type="object" 
+                        class="oe_stat_button" icon="fa-industry"
+                        invisible="not x_production_id">
+                    <field name="x_production_name" widget="statinfo" string="Production"/>
+                </button>
+            </div>
+            
+            <field name="ref" position="after">
+                <field name="quality_state" widget="badge" 
+                       decoration-success="quality_state == 'passed'" 
+                       decoration-danger="quality_state == 'failed'"
+                       decoration-warning="quality_state == 'pending'"
+                       decoration-info="quality_state == 'override'"/>
+                <field name="x_lot_type" widget="badge"
+                       decoration-primary="x_lot_type == 'raw'"
+                       decoration-success="x_lot_type == 'finished'"
+                       decoration-warning="x_lot_type == 'reject'"
+                       decoration-muted="x_lot_type == 'other'"/>
+                <field name="x_is_fine" invisible="1"/>
+                <field name="x_is_coarse" invisible="1"/>
+                <field name="x_qc_state_coarse" widget="badge" 
+                       decoration-success="x_qc_state_coarse == 'passed'"
+                       decoration-danger="x_qc_state_coarse == 'failed'"
+                       invisible="x_lot_type != 'finished' or not x_is_coarse"/>
+                <field name="x_qc_state_fine" widget="badge"
+                       decoration-success="x_qc_state_fine == 'passed'"
+                       decoration-danger="x_qc_state_fine == 'failed'"
+                       invisible="x_lot_type != 'finished' or not x_is_fine"/>
+            </field>
+            
+             <xpath expr="//group[@name='description']" position="before">
+                <!-- Traceability Section -->
+                <group string="Traceability" name="coal_traceability">
+                    <group>
+                        <field name="x_source_lot_id" readonly="1" invisible="not x_source_lot_id"/>
+                        <field name="x_source_supplier_name" readonly="1" invisible="not x_source_lot_id"/>
+                        <field name="x_production_id" readonly="1" invisible="not x_production_id"/>
+                    </group>
+                    <group>
+                        <field name="supplier_id"/>
+                        <field name="origin_supplier_names" invisible="1"/>
+                    </group>
+                </group>
+                
+                <!-- Origin & Quality Section -->
+                <group string="Quality Parameters" name="coal_custody">
+                    <group>
+                        <field name="gcv_ar"/>
+                        <field name="total_moisture_percent"/>
+                        <field name="ash_percent"/>
+                    </group>
+                    <group>
+                        <field name="volatile_matter_percent"/>
+                        <field name="fixed_carbon_ar"/>
+                        <field name="sulphur_percent"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- LIST / TREE VIEW -->
+    <record id="view_stock_lot_tree_coal" model="ir.ui.view">
+        <field name="name">stock.lot.list.coal</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_tree"/>
+        <field name="arch" type="xml">
+            <field name="product_id" position="after">
+                <field name="x_lot_type" widget="badge" optional="show"
+                       decoration-primary="x_lot_type == 'raw'"
+                       decoration-success="x_lot_type == 'finished'"
+                       decoration-warning="x_lot_type == 'reject'"
+                       decoration-muted="x_lot_type == 'other'"/>
+                <field name="supplier_id" optional="show"/>
+                <field name="x_source_lot_name" optional="show" string="Source Lot"/>
+                <field name="x_production_name" optional="hide" string="Production"/>
+                <field name="quality_state" widget="badge" 
+                       decoration-success="quality_state == 'passed'" 
+                       decoration-danger="quality_state == 'failed'"
+                       decoration-warning="quality_state == 'pending'"
+                       decoration-info="quality_state == 'override'"
+                       optional="show"/>
+                <field name="gcv_ar" optional="show" string="GCV (AR)"/>
+                <field name="total_moisture_percent" optional="show" string="TM %"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- SEARCH / FILTER VIEW -->
+    <record id="view_stock_lot_search_coal" model="ir.ui.view">
+        <field name="name">stock.lot.search.coal</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="stock.search_product_lot_filter"/>
+        <field name="arch" type="xml">
+            <field name="product_id" position="after">
+                <field name="supplier_id"/>
+                <field name="quality_state"/>
+                <field name="x_source_lot_id"/>
+                <field name="x_production_id"/>
+            </field>
+            <filter name="group_by_product" position="after">
+                <filter string="Supplier" name="group_by_supplier" context="{'group_by': 'supplier_id'}"/>
+                <filter string="Quality Status" name="group_by_quality" context="{'group_by': 'quality_state'}"/>
+                <filter string="Lot Type" name="group_by_lot_type" context="{'group_by': 'x_lot_type'}"/>
+                <filter string="Source Lot" name="group_by_source" context="{'group_by': 'x_source_lot_id'}"/>
+            </filter>
+            <filter name="group_by_product" position="before">
+                <separator/>
+                <filter string="Raw Coal Lots" name="filter_raw" domain="[('x_lot_type', '=', 'raw')]"/>
+                <filter string="Finished Product Lots" name="filter_finished" domain="[('x_lot_type', '=', 'finished')]"/>
+                <separator/>
+                <filter string="Passed Quality" name="filter_passed" domain="[('quality_state', '=', 'passed')]"/>
+                <filter string="Pending Quality" name="filter_pending" domain="[('quality_state', '=', 'pending')]"/>
+                <filter string="Has Source Lot" name="filter_has_source" domain="[('x_source_lot_id', '!=', False)]"/>
+            </filter>
+        </field>
+    </record>
+</odoo>
+

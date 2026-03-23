@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================== -->
+    <!-- SINGLE INTEGRATED COAL WASHING WORK CENTER    -->
+    <!-- One Work Order per Manufacturing Order        -->
+    <!-- ============================================== -->
+
+    <!-- Main Coal Washing Plant - Single Work Center -->
+    <!-- Time Configuration:
+         - default_capacity: Tons per cycle (e.g., 50 MT per batch)
+         - time_start: Setup time before production (minutes)
+         - time_stop: Cleanup time after production (minutes)
+         - Time is calculated from Work Order (routing operation) duration
+    -->
+    <record id="workcenter_coal_washing_plant" model="mrp.workcenter">
+        <field name="name">Coal Washing Plant (Main)</field> <!-- Updated name -->
+        <field name="time_efficiency">85</field>
+        <field name="costs_hour">150.0</field>
+        <field name="time_start">15</field>
+        <field name="time_stop">10</field>
+        <field name="note">Integrated coal beneficiation unit: Crushing → Heavy Media Separation → Screening → Dewatering. 
+Single work order covers entire washing cycle.
+Capacity: 50 MT per cycle (configured in routing) | Setup: 15 min | Cleanup: 10 min</field>
+    </record>
+
+    <!-- Keep legacy work centers for backwards compatibility (inactive) -->
+    <record id="workcenter_crusher" model="mrp.workcenter">
+        <field name="name">Crusher (Legacy)</field>
+        <field name="time_efficiency">90</field>
+        <field name="costs_hour">15.0</field>
+        <field name="active">False</field>
+    </record>
+
+    <record id="workcenter_washing_plant" model="mrp.workcenter">
+        <field name="name">HMS Washing (Legacy)</field>
+        <field name="time_efficiency">90</field>
+        <field name="costs_hour">100.0</field>
+        <field name="active">False</field>
+    </record>
+
+    <record id="workcenter_screening" model="mrp.workcenter">
+        <field name="name">Screening (Legacy)</field>
+        <field name="time_efficiency">90</field>
+        <field name="costs_hour">25.0</field>
+        <field name="active">False</field>
+    </record>
+</odoo>

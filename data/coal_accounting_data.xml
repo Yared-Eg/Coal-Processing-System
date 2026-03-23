@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="payment_term_coal_split" model="account.payment.term">
+        <field name="name">50% (30d) / 50% (60d)</field>
+        <field name="note">Payment terms: 50% within 30 days, 50% within 60 days.</field>
+        <field name="line_ids" eval="[
+            Command.clear(),
+            Command.create({
+                'value': 'percent',
+                'value_amount': 50.0,
+                'nb_days': 30,
+                'delay_type': 'days_after'
+            }),
+            Command.create({
+                'value': 'percent',
+                'value_amount': 50.0,
+                'nb_days': 60,
+                'delay_type': 'days_after'
+            })
+        ]"/>
+    </record>
+</odoo>

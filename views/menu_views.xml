@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ===== ROOT MENU ===== -->
+    <menuitem id="menu_coal_root" name="Coal Operations" web_icon="coal_operations_community,static/description/icon.svg" sequence="1"/>
+
+    <!-- ===== GATE PASS ===== -->
+    <menuitem id="menu_coal_gate" name="Gate Pass" parent="menu_coal_root" sequence="10"/>
+        <menuitem id="menu_coal_gate_list" name="Gate Passes" parent="menu_coal_gate" action="action_coal_gate_pass" sequence="1"/>
+
+    <!-- ===== WEIGHBRIDGE ===== -->
+    <menuitem id="menu_coal_weighbridge" name="Weighbridge" parent="menu_coal_root" sequence="15"/>
+        <menuitem id="menu_coal_weighbridge_list" name="Weighbridge Records" parent="menu_coal_weighbridge" action="action_coal_weighbridge" sequence="1"/>
+    <!-- ===== QUALITY LAB (Restructured with Categories) ===== -->
+    <menuitem id="menu_coal_quality" name="Quality Lab" parent="menu_coal_root" sequence="20"/>
+    
+        <!-- ── Samples ── -->
+        <menuitem id="menu_coal_samples_parent" name="Samples" parent="menu_coal_quality" sequence="10"/>
+            <menuitem id="menu_coal_samples_all" name="All Samples" parent="menu_coal_samples_parent" action="action_coal_sample" sequence="1"/>
+            <menuitem id="menu_coal_samples_raw" name="Raw Coal Samples" parent="menu_coal_samples_parent" action="action_coal_sample_raw" sequence="2"/>
+            <menuitem id="menu_coal_samples_production" name="Production Samples" parent="menu_coal_samples_parent" action="action_coal_sample_production" sequence="3"/>
+            <menuitem id="menu_coal_samples_dispatch" name="Dispatch Samples" parent="menu_coal_samples_parent" action="action_coal_sample_dispatch" sequence="4"/>
+        
+        <!-- ── Lab Analyses ── -->
+        <menuitem id="menu_coal_analysis_parent" name="Lab Analyses" parent="menu_coal_quality" sequence="20"/>
+            <menuitem id="menu_coal_analysis_all" name="All Analyses" parent="menu_coal_analysis_parent" action="action_coal_lab_analysis" sequence="1"/>
+            <menuitem id="menu_coal_analysis_raw" name="Raw Coal Analyses" parent="menu_coal_analysis_parent" action="action_coal_lab_analysis_raw" sequence="2"/>
+            <menuitem id="menu_coal_analysis_production" name="Production Analyses" parent="menu_coal_analysis_parent" action="action_coal_lab_analysis_production" sequence="3"/>
+            <menuitem id="menu_coal_analysis_dispatch" name="Dispatch Analyses" parent="menu_coal_analysis_parent" action="action_coal_lab_analysis_dispatch" sequence="4"/>
+        
+        <!-- ── Certificates ── -->
+        <menuitem id="menu_coal_coa" name="Certificates (COA)" parent="menu_coal_quality" action="action_coal_coa" sequence="30"/>
+
+    <!-- ===== STOCK ===== -->
+    <menuitem id="menu_coal_stock" name="Stock" parent="menu_coal_root" sequence="30"/>
+        <menuitem id="menu_coal_lots" name="Lots / Traceability" parent="menu_coal_stock" action="stock.action_production_lot_form" sequence="1"/>
+</odoo>

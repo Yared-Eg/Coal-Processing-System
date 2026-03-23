@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================== -->
+    <!--  LAB ANALYSIS - FORM VIEW                     -->
+    <!-- ============================================== -->
+    <record id="view_coal_lab_analysis_form" model="ir.ui.view">
+        <field name="name">coal.lab.analysis.form</field>
+        <field name="model">coal.lab.analysis</field>
+        <field name="arch" type="xml">
+            <form string="Lab Analysis">
+                <header>
+                    <button name="action_submit" string="Submit" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    
+                    <!-- APPROVAL BUTTONS -->
+                    <button name="action_approve" string="Approve" type="object" class="oe_highlight" 
+                            invisible="state != 'submitted'" 
+                            groups="coal_operations_community.group_coal_qa_officer,coal_operations_community.group_coal_qa_manager,base.group_system"/>
+                            
+                    <button name="action_reject" string="Reject" type="object" class="btn-danger" 
+                            invisible="state != 'submitted'" 
+                            groups="coal_operations_community.group_coal_qa_officer,coal_operations_community.group_coal_qa_manager,base.group_system"/>
+                    
+                    <!-- OVERRIDE BUTTON -->
+                    <button name="action_override" string="Manager Override" type="object" class="btn-warning"
+                            invisible="state != 'submitted'"
+                            groups="coal_operations_community.group_coal_qa_manager,base.group_system"
+                            confirm="Are you sure you want to OVERRIDE the quality results? This should only be used for exceptional cases."/>
+                            
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_picking" type="object" class="oe_stat_button" icon="fa-truck" invisible="not picking_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Transfer</span>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    <!-- PREREQUISITE WARNINGS -->
+                    <div class="alert alert-warning" role="alert" invisible="test_type != 'gcv' or rm_percent &gt; 0">
+                        <div class="d-flex align-items-center">
+                            <i class="fa fa-exclamation-triangle me-2" title="Warning"/>
+                            <span><strong>Pending Prerequisite:</strong> Gross Calorific Value (GCV) requires <strong>Residual Moisture</strong> to be tested first.</span>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning" role="alert" invisible="test_type != 'volatile_matter' or rm_percent &gt; 0">
+                        <div class="d-flex align-items-center">
+                            <i class="fa fa-exclamation-triangle me-2" title="Warning"/>
+                            <span><strong>Pending Prerequisite:</strong> Volatile Matter requires <strong>Residual Moisture</strong> to be tested first.</span>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning" role="alert" invisible="test_type != 'fixed_carbon' or (ash_percent &gt; 0 and volatile_matter_percent &gt; 0 and rm_percent &gt; 0)">
+                        <div class="d-flex align-items-center">
+                            <i class="fa fa-exclamation-triangle me-2" title="Warning"/>
+                            <span><strong>Pending Prerequisites:</strong> Fixed Carbon requires <strong>Ash</strong>, <strong>Volatile Matter</strong>, and <strong>Residual Moisture</strong>.</span>
+                        </div>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    
+                    <group>
+                        <group string="Analysis Info">
+                            <field name="analysis_category" invisible="1"/>
+                            <field name="sample_id" readonly="1" force_save="1"/>
+                            <field name="test_type"/>
+                            <field name="lot_id"/>
+                            <field name="product_id" readonly="1"/>
+                            <field name="analysis_date"/>
+                            <field name="analyst_id"/>
+                            <separator string="Overall Result"/>
+                            <field name="agreement_result" string="Final Result" class="font-weight-bold" readonly="1"/>
+                        </group>
+                        <group string="Analytical Scorecard Summary (Proximate Report)">
+                            <field name="analysis_summary_html" nolabel="1"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Detailed Results" invisible="test_type == False">
+                            <group col="3">
+                                <!-- 1. Moisture Analysis -->
+                                <group string="Moisture Analysis" invisible="test_type not in ('moisture', 'complete')">
+                                    <separator string="Air Drying"/>
+                                    <field name="w1_air_before"/>
+                                    <field name="w2_air_after"/>
+                                    <field name="adl_percent"/>
+                                    <separator string="Oven Drying"/>
+                                    <field name="w3_oven_before"/>
+                                    <field name="w4_oven_after"/>
+                                    <field name="rm_percent"/>
+                                    <separator string="Final Moisture"/>
+                                    <field name="total_moisture_percent" string="Total Moisture (M) %"/>
+                                </group>
+
+                                <!-- 2. Calorific Value (GCV) -->
+                                <group string="Calorific Value (GCV)" invisible="test_type not in ('gcv', 'complete')">
+                                    <separator string="Bomb Calorimeter Data"/>
+                                    <field name="gcv_input" readonly="rm_percent == 0" force_save="1"/>
+                                    <field name="gcv_determination_basis" widget="radio" options="{'horizontal': true}" readonly="rm_percent == 0" force_save="1"/>
+                                    <separator string="Calculated Bases"/>
+                                    <field name="gcv_dry"/>
+                                    <field name="gcv_ad"/>
+                                    <field name="gcv_ar" decoration-bf="1"/>
+                                </group>
+
+                                <!-- 3. Ash Determination -->
+                                <group string="Ash Determination" invisible="test_type not in ('ash', 'complete')">
+                                    <separator string="Ash Calculation (A-B)/C"/>
+                                    <field name="capsule_with_ash"/>
+                                    <field name="capsule_empty"/>
+                                    <field name="sample_weight_ash"/>
+                                    <field name="ash_percent" decoration-bf="1"/>
+                                </group>
+
+                                <!-- 4. Volatile Matter -->
+                                <group string="Volatile Matter Determination" invisible="test_type not in ('volatile_matter', 'complete')">
+                                    <field name="crucible_dry_a" readonly="rm_percent == 0" force_save="1"/>
+                                    <field name="sample_plus_crucible_b" readonly="rm_percent == 0" force_save="1"/>
+                                    <field name="sample_weight_vm"/>
+                                    <field name="residue_plus_crucible_c" readonly="rm_percent == 0" force_save="1"/>
+                                    <field name="mass_loss_percent"/>
+                                    <field name="rm_percent" string="Residual Moisture (%)" readonly="1"/>
+                                    <field name="volatile_matter_percent" string="Volatile Matter (%)" decoration-bf="1"/>
+                                </group>
+
+                                <!-- 5. Fixed Carbon -->
+                                <group string="Fixed Carbon Result" invisible="test_type not in ('fixed_carbon', 'complete')">
+                                    <field name="fixed_carbon_ad" decoration-bf="1"/>
+                                    <field name="fixed_carbon_ar" decoration-bf="1"/>
+                                    <field name="volatile_matter_percent" readonly="1" string="Volatile Matter (ad) %"/>
+                                    <field name="ash_percent" readonly="1" string="Ash (ad) %"/>
+                                </group>
+
+                                <!-- 6. Sulphur -->
+                                <group string="Sulphur Analysis" invisible="test_type not in ('sulphur', 'complete')">
+                                    <field name="sulphur_percent" string="Sulphur %" decoration-bf="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <!-- Quality Limits Tab -->
+                        <page string="Quality Limits">
+                            <group>
+                                <!-- Clean Coal Limits - Only for Production -->
+                                <group string="Quality Limits (Clean Coal)" invisible="analysis_category != 'production'">
+                                    <field name="min_gcv"/>
+                                    <field name="max_moisture"/>
+                                    <field name="max_ash"/>
+                                    <field name="max_vm"/>
+                                    <field name="max_sulphur"/>
+                                </group>
+                                
+                                <!-- Agreement Limits - Only for Raw Coal / Dispatch -->
+                                <group string="Agreement / Contract Limits" invisible="analysis_category == 'production'">
+                                    <field name="agreement_min_gcv" readonly="1"/>
+                                    <field name="agreement_max_moisture" readonly="1"/>
+                                    <field name="agreement_max_ash" readonly="1"/>
+                                    <field name="agreement_max_vm" readonly="1"/>
+                                    <field name="agreement_max_sulphur" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <!-- Override / Approval Tab -->
+                        <page string="Approval &amp; Override" invisible="state not in ('approved', 'rejected')">
+                            <group>
+                                <group string="Approval">
+                                    <field name="approved_by"/>
+                                    <field name="approved_date"/>
+                                </group>
+                                <group string="Override" invisible="not is_override">
+                                    <field name="is_override"/>
+                                    <field name="override_by"/>
+                                    <field name="override_date"/>
+                                    <field name="override_reason"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <!-- Notes -->
+                        <page string="Notes">
+                            <group>
+                                <field name="notes" nolabel="1" placeholder="Additional remarks..."/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============================================== -->
+    <!--  LAB ANALYSIS - LIST VIEW                     -->
+    <!-- ============================================== -->
+    <record id="view_coal_lab_analysis_tree" model="ir.ui.view">
+        <field name="name">coal.lab.analysis.list</field>
+        <field name="model">coal.lab.analysis</field>
+        <field name="arch" type="xml">
+            <list string="Lab Analyses">
+                <field name="name"/>
+                <!--
+                <field name="analysis_category" widget="badge" 
+                       decoration-info="analysis_category == 'raw_coal'"
+                       decoration-success="analysis_category == 'production'"
+                       decoration-warning="analysis_category == 'dispatch'"/>
+                -->
+                <field name="sample_id"/>
+                <field name="test_type" optional="show"/>
+                <field name="lot_id" optional="show"/>
+                <field name="analysis_date" optional="show"/>
+                <field name="total_moisture_percent" string="TM %" optional="show"/>
+                <field name="gcv_ar" string="GCV (ar)" optional="show"/>
+                <field name="ash_percent" string="Ash %" optional="hide"/>
+                <field name="agreement_result" string="Final Result" widget="badge" 
+                       decoration-success="agreement_result == 'PASS'" 
+                       decoration-danger="agreement_result == 'FAIL'"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state == 'submitted'"
+                       decoration-success="state == 'approved'"
+                       decoration-danger="state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ============================================== -->
+    <!--  LAB ANALYSIS - SEARCH VIEW                   -->
+    <!-- ============================================== -->
+    <!--
+    <record id="view_coal_lab_analysis_search" model="ir.ui.view">
+        <field name="name">coal.lab.analysis.search</field>
+        <field name="model">coal.lab.analysis</field>
+        <field name="arch" type="xml">
+            <search string="Search Analyses">
+                <field name="name"/>
+                <field name="sample_id"/>
+                <field name="lot_id"/>
+                <separator/>
+                <filter name="filter_raw_coal" string="Raw Coal" domain="[('analysis_category', '=', 'raw_coal')]"/>
+                <filter name="filter_production" string="Production" domain="[('analysis_category', '=', 'production')]"/>
+                <filter name="filter_dispatch" string="Dispatch" domain="[('analysis_category', '=', 'dispatch')]"/>
+                <separator/>
+                <filter name="filter_draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="filter_submitted" string="Submitted" domain="[('state', '=', 'submitted')]"/>
+                <filter name="filter_approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                <separator/>
+                <filter name="filter_pass" string="Passed" domain="[('agreement_result', '=', 'PASS')]"/>
+                <filter name="filter_fail" string="Failed" domain="[('agreement_result', '=', 'FAIL')]"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter name="groupby_category" string="Category" context="{'group_by': 'analysis_category'}"/>
+                    <filter name="groupby_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="groupby_result" string="Result" context="{'group_by': 'agreement_result'}"/>
+                    <filter name="groupby_test" string="Test Type" context="{'group_by': 'test_type'}"/>
+                    <filter name="groupby_date" string="Date" context="{'group_by': 'analysis_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    -->
+
+    <!-- ============================================== -->
+    <!--  ACTIONS: Per Category + All                   -->
+    <!-- ============================================== -->
+    <!-- All Analyses -->
+    <record id="action_coal_lab_analysis" model="ir.actions.act_window">
+        <field name="name">All Lab Analyses</field>
+        <field name="res_model">coal.lab.analysis</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'default_test_type': 'moisture'}</field>
+    </record>
+
+    <!-- Raw Coal Analyses -->
+    <record id="action_coal_lab_analysis_raw" model="ir.actions.act_window">
+        <field name="name">Raw Coal Analyses</field>
+        <field name="res_model">coal.lab.analysis</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('analysis_category', '=', 'raw_coal')]</field>
+        <field name="context">{'default_test_type': 'moisture'}</field>
+    </record>
+
+    <!-- Production Analyses -->
+    <record id="action_coal_lab_analysis_production" model="ir.actions.act_window">
+        <field name="name">Production Analyses</field>
+        <field name="res_model">coal.lab.analysis</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('analysis_category', '=', 'production')]</field>
+        <field name="context">{'default_test_type': 'moisture'}</field>
+    </record>
+
+    <!-- Dispatch Analyses -->
+    <record id="action_coal_lab_analysis_dispatch" model="ir.actions.act_window">
+        <field name="name">Dispatch Analyses</field>
+        <field name="res_model">coal.lab.analysis</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('analysis_category', '=', 'dispatch')]</field>
+        <field name="context">{'default_test_type': 'moisture'}</field>
+    </record>
+</odoo>

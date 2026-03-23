@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- ============================================== -->
+        <!-- SCRAP OPERATION TYPE CONFIGURATION             -->
+        <!-- Uses Odoo's existing scrap location            -->
+        <!-- ============================================== -->
+
+        <!-- Scrap Operation Type for Rejects -->
+        <record id="picking_type_scrap_rejects" model="stock.picking.type">
+            <field name="name">Scrap Rejects</field>
+            <field name="code">internal</field>
+            <field name="warehouse_id" ref="stock.warehouse0"/>
+            <field name="sequence_code">SCRAP</field>
+            <field name="default_location_src_id" ref="location_rejects_stock"/>
+            <field name="default_location_dest_id" ref="location_final_reject_dump"/>
+            <field name="show_operations">True</field>
+        </record>
+
+        <!-- Internal Transfer to Quarantine -->
+        <record id="picking_type_quarantine" model="stock.picking.type">
+            <field name="name">Move to Quarantine</field>
+            <field name="active">False</field>
+            <field name="code">internal</field>
+            <field name="warehouse_id" ref="stock.warehouse0"/>
+            <field name="sequence_code">QC-HOLD</field>
+            <field name="default_location_dest_id" ref="location_quarantine"/>
+            <field name="show_operations">True</field>
+        </record>
+
+    </data>
+</odoo>

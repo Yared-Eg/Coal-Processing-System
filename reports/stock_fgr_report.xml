@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_stock_fgr_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page" style="font-family: 'Courier New', Courier, monospace;">
+                    <div class="text-center" style="border-bottom: 3px double black; margin-bottom: 20px; padding-bottom: 10px;">
+                        <h2 style="font-weight: bold; text-transform: uppercase;">Finished Goods Receipt</h2>
+                        <h3 style="background-color: #000; color: #fff; display: inline-block; padding: 5px 20px;">
+                            <span t-field="doc.name"/>
+                        </h3>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-6">
+                            <table class="table table-sm table-borderless">
+                                <tr>
+                                    <td><strong>Production Order:</strong></td>
+                                    <td><span t-field="doc.production_id.name"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Date:</strong></td>
+                                    <td><span t-field="doc.date_done or doc.scheduled_date" t-options='{"widget": "date"}'/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Operator:</strong></td>
+                                    <td><span t-field="doc.user_id.name"/></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-6">
+                            <table class="table table-sm table-borderless">
+                                <tr>
+                                    <td><strong>Ticket #:</strong></td>
+                                    <td><span t-field="doc.weighbridge_id or 'N/A'"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>QC Status:</strong></td>
+                                    <td><strong><span t-field="doc.quality_status" style="text-transform: uppercase;"/></strong></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <table class="table table-bordered table-sm">
+                        <thead style="background-color: #f2f2f2; border-bottom: 2px solid black;">
+                            <tr>
+                                <th class="text-left">Product / Description</th>
+                                <th class="text-left">Lot Number</th>
+                                <th class="text-right">Gross (MT)</th>
+                                <th class="text-right">Tare (MT)</th>
+                                <th class="text-right">Net Weight (MT)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="doc.move_ids" t-as="move">
+                                <t t-foreach="move.move_line_ids" t-as="line">
+                                    <tr t-if="line.quantity > 0">
+                                        <td class="text-left">
+                                            <span t-field="line.product_id.name"/><br/>
+                                            <small class="text-muted"><span t-field="line.product_id.default_code"/></small>
+                                        </td>
+                                        <td class="text-left"><span t-field="line.lot_id.name"/></td>
+                                        <td class="text-right">
+                                            <!-- Handle Gross/Tare from Picking header as we don't have it per-line in standard picking -->
+                                            <t t-if="move_index == 0 and line_index == 0">
+                                                <span t-field="doc.gross_weight" t-options='{"widget": "float", "precision": 3}'/>
+                                            </t>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-if="move_index == 0 and line_index == 0">
+                                                <span t-field="doc.tare_weight" t-options='{"widget": "float", "precision": 3}'/>
+                                            </t>
+                                        </td>
+                                        <td class="text-right">
+                                            <strong style="font-size: 1.1em;"><span t-field="line.quantity" t-options='{"widget": "float", "precision": 3}'/></strong>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </t>
+                        </tbody>
+                        <tfoot>
+                            <tr style="border-top: 2px solid black;">
+                                <td colspan="4" class="text-right"><strong>TOTAL RELEASED WEIGHT:</strong></td>
+                                <td class="text-right">
+                                    <h4 style="font-weight: bold; margin: 0;"><span t-field="doc.net_weight" t-options='{"widget": "float", "precision": 3}'/> MT</h4>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                    <div class="row mt-4" style="border: 1px solid #ccc; padding: 10px;">
+                        <div class="col-12">
+                            <strong>Quality Parameters (Approved Lab Analysis):</strong>
+                            <div class="row mt-2">
+                                <div class="col-4"><strong>GCV (AR):</strong> <span t-field="doc.x_gcv_ar"/></div>
+                                <div class="col-4"><strong>TM %:</strong> <span t-field="doc.x_total_moisture"/></div>
+                                <div class="col-4"><strong>Ash %:</strong> <span t-field="doc.x_ash_percent"/></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row" style="margin-top: 80px;">
+                        <div class="col-4 text-center">
+                            <div style="border-top: 1px solid black; padding-top: 5px;">Weighbridge Clerk</div>
+                        </div>
+                        <div class="col-4 text-center">
+                            <div style="border-top: 1px solid black; padding-top: 5px;">Quality Officer</div>
+                        </div>
+                        <div class="col-4 text-center">
+                            <div style="border-top: 1px solid black; padding-top: 5px;">Plant Manager / Receiver</div>
+                        </div>
+                    </div>
+
+                    <div class="footer o_standard_footer" style="font-size: 8pt; border-top: 1px solid gray;">
+                        <div class="text-center">
+                            Page <span class="page"/> / <span class="topage"/> | 
+                            Printed on <span t-esc="context_today().strftime('%Y-%m-%d %H:%M')"/> |
+                            <em>Electronic copy - Valid without physical signature for internal trace.</em>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- Report Action -->
+    <record id="action_report_stock_fgr" model="ir.actions.report">
+        <field name="name">Finished Goods Receipt (FGR)</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">coal_operations_community.report_stock_fgr_template</field>
+        <field name="report_file">coal_operations_community.report_stock_fgr_template</field>
+        <field name="print_report_name">'FGR - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

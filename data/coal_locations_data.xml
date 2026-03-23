@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================== -->
+    <!-- STOCK LOCATIONS FOR COAL OPERATIONS            -->
+    <!-- ============================================== -->
+
+    <!-- 1. Raw Coal Reception (Entrance) -->
+    <record id="location_quarantine" model="stock.location">
+        <field name="name">Raw Coal Quarantine</field>
+        <field name="location_id" ref="stock.stock_location_stock"/> 
+        <field name="usage">transit</field>
+    </record>
+
+    <record id="location_raw_qc" model="stock.location">
+        <field name="name">Raw Coal (Under QC)</field>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="usage">internal</field>
+    </record>
+
+    <!-- 2. Processing WIP -->
+    <record id="location_wip_storage" model="stock.location">
+        <field name="name">WIP Storage</field>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="usage">internal</field>
+    </record>
+
+    <record id="location_wip_reject_storage" model="stock.location">
+        <field name="name">WIP Reject Storage</field>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="usage">internal</field>
+    </record>
+
+    <!-- 4. Disposal -->
+    <record id="location_disposal_area" model="stock.location">
+        <field name="name">Disposal Area</field>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="usage">inventory</field>
+    </record>
+
+    <!-- ============================================== -->
+    <!-- 5. FINISHED GOODS STORAGE (Sales Ready)       -->
+    <!-- ============================================== -->
+
+    <record id="location_finished_goods" model="stock.location">
+        <field name="name">Finished Goods</field>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="usage">internal</field>
+    </record>
+
+    <record id="location_fg_grade_a_coarse" model="stock.location">
+        <field name="name">Grade A Coarse (Stock)</field>
+        <field name="location_id" ref="location_finished_goods"/>
+        <field name="usage">internal</field>
+    </record>
+
+    <record id="location_fg_grade_a_fine" model="stock.location">
+        <field name="name">Grade A Fine (Stock)</field>
+        <field name="location_id" ref="location_finished_goods"/>
+        <field name="usage">internal</field>
+    </record>
+
+    <record id="location_fg_grade_b_coarse" model="stock.location">
+        <field name="name">Grade B Coarse (Stock)</field>
+        <field name="location_id" ref="location_finished_goods"/>
+        <field name="usage">internal</field>
+    </record>
+
+    <record id="location_fg_grade_b_fine" model="stock.location">
+        <field name="name">Grade B Fine (Stock)</field>
+        <field name="location_id" ref="location_finished_goods"/>
+        <field name="usage">internal</field>
+    </record>
+
+    <!-- ============================================== -->
+    <!-- 5b. FINISHED GOODS QUARANTINE (QC Gates)      -->
+    <!-- ============================================== -->
+
+    <record id="location_fg_quarantine" model="stock.location">
+        <field name="name">FG Quarantine</field>
+        <field name="location_id" ref="location_finished_goods"/>
+        <field name="usage">internal</field>
+    </record>
+
+    <record id="location_fgq_grade_a_coarse" model="stock.location">
+        <field name="name">QC: Grade A Coarse</field>
+        <field name="location_id" ref="location_fg_quarantine"/>
+        <field name="usage">internal</field>
+    </record>
+
+    <record id="location_fgq_grade_a_fine" model="stock.location">
+        <field name="name">QC: Grade A Fine</field>
+        <field name="location_id" ref="location_fg_quarantine"/>
+        <field name="usage">internal</field>
+    </record>
+
+    <record id="location_fgq_grade_b_coarse" model="stock.location">
+        <field name="name">QC: Grade B Coarse</field>
+        <field name="location_id" ref="location_fg_quarantine"/>
+        <field name="usage">internal</field>
+    </record>
+
+    <record id="location_fgq_grade_b_fine" model="stock.location">
+        <field name="name">QC: Grade B Fine</field>
+        <field name="location_id" ref="location_fg_quarantine"/>
+        <field name="usage">internal</field>
+    </record>
+
+   
+
+    <!-- ============================================== -->
+    <!-- 6. PRIMARY REJECT STORAGE                     -->
+    <!-- ============================================== -->
+    
+    <record id="location_primary_reject_stock" model="stock.location">
+        <field name="name">Primary Reject Stock</field>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="usage">internal</field>
+    </record>
+
+    <record id="location_consumables" model="stock.location">
+        <field name="name">Consumables Storage</field>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="usage">internal</field>
+    </record>
+
+</odoo>

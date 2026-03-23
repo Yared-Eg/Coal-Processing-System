@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- RCC/001/AD: Adola Mineral & Agri -->
+    <record id="po_adola_001" model="purchase.order">
+        <field name="partner_id" ref="partner_adola_mineral"/>
+        <field name="agreement_ref">RCC/001/AD</field>
+        <field name="transaction_type">contract</field>
+        <field name="gcv_base">3800.0</field>
+        <field name="gcv_rejection_limit">2500.0</field>
+        <field name="ash_typical">25.0</field>
+        <field name="ash_reject_limit">35.0</field>
+        <field name="moisture_typical">10.0</field>
+        <field name="moisture_reject_limit">20.0</field>
+        <field name="lab_authority">buyer</field>
+    </record>
+
+    <!-- RCC/002/GS: GS Coal Digging and Trade P.L.C. -->
+    <record id="po_gs_002" model="purchase.order">
+        <field name="partner_id" ref="partner_gs_coal"/>
+        <field name="agreement_ref">RCC/002/GS</field>
+        <field name="transaction_type">contract</field>
+        <field name="gcv_base">3800.0</field>
+        <field name="gcv_rejection_limit">2500.0</field>
+        <field name="ash_typical">25.0</field>
+        <field name="ash_reject_limit">35.0</field>
+        <field name="moisture_typical">10.0</field>
+        <field name="moisture_reject_limit">20.0</field>
+        <field name="lab_authority">buyer</field>
+    </record>
+
+    <!-- RCC/003/KT: Ketoran Dawro Mining P.L.C. -->
+    <record id="po_ketoran_003" model="purchase.order">
+        <field name="partner_id" ref="partner_ketoran_mining"/>
+        <field name="agreement_ref">RCC/003/KT</field>
+        <field name="transaction_type">contract</field>
+        <field name="gcv_base">3800.0</field>
+        <field name="gcv_rejection_limit">2500.0</field>
+        <field name="ash_typical">25.0</field>
+        <field name="ash_reject_limit">35.0</field>
+        <field name="moisture_typical">10.0</field>
+        <field name="moisture_reject_limit">20.0</field>
+        <field name="lab_authority">buyer</field>
+    </record>
+
+    <!-- RCC/004/ABR: Abrhot Trading P.L.C. -->
+    <record id="po_abrhot_004" model="purchase.order">
+        <field name="partner_id" ref="partner_abrhot_trading"/>
+        <field name="agreement_ref">RCC/004/ABR</field>
+        <field name="transaction_type">contract</field>
+        <field name="gcv_base">3800.0</field>
+        <field name="gcv_rejection_limit">2500.0</field>
+        <field name="ash_typical">25.0</field>
+        <field name="ash_reject_limit">35.0</field>
+        <field name="moisture_typical">10.0</field>
+        <field name="moisture_reject_limit">20.0</field>
+        <field name="lab_authority">buyer</field>
+    </record>
+
+    <!-- RCC/005/WM: Wedajnet Mining Work -->
+    <record id="po_wedajnet_005" model="purchase.order">
+        <field name="partner_id" ref="partner_wedajnet_mining"/>
+        <field name="agreement_ref">RCC/005/WM</field>
+        <field name="transaction_type">contract</field>
+        <field name="gcv_base">3800.0</field>
+        <field name="gcv_rejection_limit">2500.0</field>
+        <field name="ash_typical">25.0</field>
+        <field name="ash_reject_limit">35.0</field>
+        <field name="moisture_typical">10.0</field>
+        <field name="moisture_reject_limit">20.0</field>
+        <field name="lab_authority">buyer</field>
+    </record>
+
+    <!-- RCC/006/ANT: Anthracite Mining and Quarrying -->
+    <record id="po_anthracite_006" model="purchase.order">
+        <field name="partner_id" ref="partner_anthracite_mining"/>
+        <field name="agreement_ref">RCC/006/ANT</field>
+        <field name="transaction_type">contract</field>
+        <field name="gcv_base">3800.0</field>
+        <field name="gcv_rejection_limit">2500.0</field>
+        <field name="ash_typical">25.0</field>
+        <field name="ash_reject_limit">35.0</field>
+        <field name="moisture_typical">10.0</field>
+        <field name="moisture_reject_limit">20.0</field>
+        <field name="lab_authority">buyer</field>
+    </record>
+
+</odoo>

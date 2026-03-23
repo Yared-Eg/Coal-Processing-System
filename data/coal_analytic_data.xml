@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- ============================================== -->
+        <!-- ANALYTIC PLAN FOR COAL OPERATIONS              -->
+        <!-- ============================================== -->
+        <record id="analytic_plan_coal" model="account.analytic.plan">
+            <field name="name">Coal Production Costs</field>
+        </record>
+
+        <!-- ============================================== -->
+        <!-- ANALYTIC ACCOUNTS                              -->
+        <!-- ============================================== -->
+
+        <!-- Material Costs -->
+        <record id="analytic_rom_coal" model="account.analytic.account">
+            <field name="name">ROM Coal Cost</field>
+            <field name="code">ROM-COST</field>
+            <field name="plan_id" ref="analytic_plan_coal"/>
+        </record>
+
+        <record id="analytic_consumables" model="account.analytic.account">
+            <field name="name">Consumables</field>
+            <field name="code">CONS-COST</field>
+            <field name="plan_id" ref="analytic_plan_coal"/>
+        </record>
+
+        <!-- Utilities -->
+        <record id="analytic_power_fuel" model="account.analytic.account">
+            <field name="name">Power &amp; Fuel</field>
+            <field name="code">POWER-FUEL</field>
+            <field name="plan_id" ref="analytic_plan_coal"/>
+        </record>
+
+        <!-- Labor -->
+        <record id="analytic_labor" model="account.analytic.account">
+            <field name="name">Direct Labor</field>
+            <field name="code">LABOR</field>
+            <field name="plan_id" ref="analytic_plan_coal"/>
+        </record>
+
+        <!-- Overhead -->
+        <record id="analytic_maintenance" model="account.analytic.account">
+            <field name="name">Maintenance &amp; Spares</field>
+            <field name="code">MAINT</field>
+            <field name="plan_id" ref="analytic_plan_coal"/>
+        </record>
+
+        <record id="analytic_production_overhead" model="account.analytic.account">
+            <field name="name">Production Overhead</field>
+            <field name="code">PROD-OH</field>
+            <field name="plan_id" ref="analytic_plan_coal"/>
+        </record>
+
+    </data>
+</odoo>

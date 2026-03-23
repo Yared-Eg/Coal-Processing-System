@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_coal_coa_form" model="ir.ui.view">
+        <field name="name">coal.coa.form</field>
+        <field name="model">coal.coa</field>
+        <field name="arch" type="xml">
+            <form string="Certificate of Analysis">
+                <header>
+                    <button name="action_approve" string="Approve" type="object" class="oe_highlight" invisible="state != 'draft'" groups="coal_operations_community.group_coal_qa_officer"/>
+                    <button name="action_print_coa" string="Print PDF" type="object" class="btn-primary" invisible="state != 'approved'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="sample_id"/>
+                            <field name="analysis_id"/>
+                            <field name="lot_id"/>
+                            <field name="picking_id" invisible="not picking_id"/>
+                            <field name="sale_order_id" invisible="not sale_order_id"/>
+                        </group>
+                        <group>
+                            <field name="customer_id"/>
+                            <field name="coa_date"/>
+                            <field name="result" widget="badge"/>
+                        </group>
+                    </group>
+                    <group string="Analysis Results">
+                        <group string="Calorific Value">
+                            <field name="gcv_dry"/>
+                            <field name="gcv_ad"/>
+                            <field name="gcv_ar"/>
+                        </group>
+                        <group string="Proximate &amp; Others">
+                            <field name="total_moisture"/>
+                            <field name="ash_percent"/>
+                            <field name="volatile_matter"/>
+                            <field name="fixed_carbon_ad"/>
+                            <field name="fixed_carbon_ar"/>
+                            <field name="sulphur_percent"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_coal_coa_tree" model="ir.ui.view">
+        <field name="name">coal.coa.list</field>
+        <field name="model">coal.coa</field>
+        <field name="arch" type="xml">
+            <list string="COAs">
+                <field name="name"/>
+                <field name="coa_date"/>
+                <field name="customer_id"/>
+                <field name="result" widget="badge"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    
+    <!-- REPORT ACTION -->
+    <record id="action_report_coal_coa" model="ir.actions.report">
+        <field name="name">Certificate of Analysis (PDF)</field>
+        <field name="model">coal.coa</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">coal_operations_community.report_coa_template</field>
+        <field name="report_file">coal_operations_community.report_coa_template</field>
+        <field name="binding_model_id" ref="model_coal_coa"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_coal_coa" model="ir.actions.act_window">
+        <field name="name">Certificates of Analysis</field>
+        <field name="res_model">coal.coa</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

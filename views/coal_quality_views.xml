@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================== -->
+    <!-- QUALITY SPECIFICATION VIEWS                    -->
+    <!-- ============================================== -->
+
+    <!-- Quality Spec Form View -->
+    <record id="view_coal_quality_spec_form" model="ir.ui.view">
+        <field name="name">coal.quality.spec.form</field>
+        <field name="model">coal.quality.spec</field>
+        <field name="arch" type="xml">
+            <form string="Quality Specification">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Specification Name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Product">
+                            <field name="product_id"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Parameter">
+                            <field name="parameter"/>
+                            <field name="unit"/>
+                            <field name="analysis_basis"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Limits">
+                            <field name="min_value"/>
+                            <field name="max_value"/>
+                            <field name="target_value"/>
+                        </group>
+                        <group string="Usage">
+                            <field name="is_gate_spec"/>
+                            <field name="is_sale_spec"/>
+                            <field name="is_informational"/>
+                        </group>
+                    </group>
+                    <group string="Notes">
+                        <field name="notes" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Quality Spec List View -->
+    <record id="view_coal_quality_spec_list" model="ir.ui.view">
+        <field name="name">coal.quality.spec.list</field>
+        <field name="model">coal.quality.spec</field>
+        <field name="arch" type="xml">
+            <list string="Quality Specifications">
+                <field name="product_id"/>
+                <field name="parameter"/>
+                <field name="unit"/>
+                <field name="min_value"/>
+                <field name="max_value"/>
+                <field name="analysis_basis"/>
+                <field name="is_gate_spec" widget="boolean"/>
+                <field name="is_sale_spec" widget="boolean"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Quality Spec Search View -->
+    <record id="view_coal_quality_spec_search" model="ir.ui.view">
+        <field name="name">coal.quality.spec.search</field>
+        <field name="model">coal.quality.spec</field>
+        <field name="arch" type="xml">
+            <search string="Search Specifications">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="parameter"/>
+                <separator/>
+                <filter name="gate_specs" string="Gate Specifications" domain="[('is_gate_spec', '=', True)]"/>
+                <filter name="sale_specs" string="Sale Specifications" domain="[('is_sale_spec', '=', True)]"/>
+                <separator/>
+                <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                <filter name="group_parameter" string="Parameter" context="{'group_by': 'parameter'}"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- ============================================== -->
+    <!-- QUALITY RESULT VIEWS                           -->
+    <!-- ============================================== -->
+
+    <!-- Quality Result Form View -->
+    <record id="view_coal_quality_result_form" model="ir.ui.view">
+        <field name="name">coal.quality.result.form</field>
+        <field name="model">coal.quality.result</field>
+        <field name="arch" type="xml">
+            <form string="Quality Test Result">
+                <header>
+                    <button name="action_approve" string="Approve" type="object" class="oe_highlight" invisible="state != 'tested'"/>
+                    <button name="action_reject" string="Reject" type="object" invisible="state != 'tested'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,tested,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-check-circle">
+                            <field name="overall_result" widget="badge" decoration-success="overall_result == 'pass'" decoration-danger="overall_result == 'fail'" decoration-warning="overall_result == 'pending'"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Reference">
+                            <field name="lot_id"/>
+                            <field name="product_id"/>
+                            <field name="sample_id"/>
+                        </group>
+                        <group string="Test Info">
+                            <field name="test_date"/>
+                            <field name="tested_by"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Test Results" name="results">
+                            <group>
+                                <group string="Energy &amp; Composition">
+                                    <field name="gcv"/>
+                                    <field name="ash_content"/>
+                                    <field name="moisture"/>
+                                </group>
+                                <group string="Other Parameters">
+                                    <field name="volatile_matter"/>
+                                    <field name="sulfur"/>
+                                    <field name="top_size"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Quality Result List View -->
+    <record id="view_coal_quality_result_list" model="ir.ui.view">
+        <field name="name">coal.quality.result.list</field>
+        <field name="model">coal.quality.result</field>
+        <field name="arch" type="xml">
+            <list string="Quality Test Results" decoration-success="overall_result == 'pass'" decoration-danger="overall_result == 'fail'">
+                <field name="name"/>
+                <field name="lot_id"/>
+                <field name="product_id"/>
+                <field name="test_date"/>
+                <field name="gcv"/>
+                <field name="ash_content"/>
+                <field name="moisture"/>
+                <field name="overall_result" widget="badge"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ============================================== -->
+    <!-- ACTIONS                                        -->
+    <!-- ============================================== -->
+
+    <record id="action_coal_quality_spec" model="ir.actions.act_window">
+        <field name="name">Quality Specifications</field>
+        <field name="res_model">coal.quality.spec</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_group_product': 1}</field>
+    </record>
+
+    <record id="action_coal_quality_result" model="ir.actions.act_window">
+        <field name="name">Quality Test Results</field>
+        <field name="res_model">coal.quality.result</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ============================================== -->
+    <!-- MENU ITEMS                                     -->
+    <!-- ============================================== -->
+
+    <menuitem id="menu_coal_quality_root"
+              name="Quality Control"
+              parent="coal_operations_community.menu_coal_root"
+              sequence="30"/>
+
+    <menuitem id="menu_coal_quality_specs"
+              name="Quality Specifications"
+              parent="menu_coal_quality_root"
+              action="action_coal_quality_spec"
+              sequence="10"/>
+
+    <menuitem id="menu_coal_quality_results"
+              name="Test Results"
+              parent="menu_coal_quality_root"
+              action="action_coal_quality_result"
+              sequence="20"/>
+
+</odoo>

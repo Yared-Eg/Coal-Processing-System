@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Update Main Company with ET Mineral Development S.C. Details -->
+    <record id="base.main_company" model="res.company">
+        <field name="name">ET Mineral Development S.C.</field>
+        <field name="partner_id" ref="base.main_partner"/>
+        <field name="company_registry">0074625216</field> <!-- Using TIN as registry if specific field not available -->
+        <field name="phone">+251-920-878158</field>
+        <field name="street">Nefas Silk Lafto Subcity, Woreda 02</field>
+        <field name="street2">Guinea-Bissau Street</field>
+        <field name="city">Addis Ababa</field>
+        <field name="country_id" ref="base.et"/>
+        <field name="vat">0074625216</field>
+    </record>
+
+    <!-- Also update the corresponding partner record -->
+    <record id="base.main_partner" model="res.partner">
+        <field name="name">ET Mineral Development S.C.</field>
+        <field name="is_company">True</field>
+        <field name="vat">0074625216</field>
+        <field name="phone">+251-920-878158</field>
+        <field name="street">Nefas Silk Lafto Subcity, Woreda 02</field>
+        <field name="street2">Guinea-Bissau Street</field>
+        <field name="city">Addis Ababa</field>
+        <field name="country_id" ref="base.et"/>
+    </record>
+</odoo>

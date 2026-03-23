@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+    <!-- Product Categories -->
+    <record id="product_category_coal" model="product.category">
+        <field name="name">Coal</field>
+    </record>
+
+    <record id="product_category_coal_wip" model="product.category">
+        <field name="name">Coal (WIP)</field>
+        <field name="parent_id" ref="product_category_coal"/>
+    </record>
+
+    <record id="product_category_coal_finished" model="product.category">
+        <field name="name">Coal (Finished Goods)</field>
+        <field name="parent_id" ref="product_category_coal"/>
+    </record>
+
+    <record id="product_category_coal_disposal" model="product.category">
+        <field name="name">Coal (Disposal)</field>
+        <field name="parent_id" ref="product_category_coal"/>
+    </record>
+
+    <record id="product_category_consumables" model="product.category">
+        <field name="name">Coal Consumables</field>
+    </record>
+
+    <!-- ============================================== -->
+    <!-- 1. WORK IN PROGRESS (WIP)                      -->
+    <!-- ============================================== -->
+
+    <!-- Raw Coal (Formerly ROM) -->
+    <record id="product_rom_coal" model="product.template">
+        <field name="name">Raw Coal</field>
+        <field name="default_code">RAW-COAL</field>
+        <field name="categ_id" ref="product_category_coal_wip"/>
+        <field name="type">consu</field>
+        <field name="is_storable">True</field>
+        <field name="tracking">lot</field>
+        <field name="uom_id" ref="uom.product_uom_ton"/>
+        <field name="active" eval="True"/>
+        <field name="property_stock_production" ref="coal_operations_community.location_production"/>
+        <field name="property_stock_inventory" ref="stock.stock_location_stock"/>
+        <field name="description">Raw Coal – Run-of-Mine coal received at plant gate.</field>
+    </record>
+
+    <!-- Clean Coal (WIP) -->
+    <record id="product_clean_coal_wip" model="product.template">
+        <field name="name">Clean Coal (WIP)</field>
+        <field name="active" eval="False"/>
+    </record>
+
+    <!-- Primary Reject (WIP) -->
+    <record id="product_reject_wip" model="product.template">
+        <field name="name">Primary Reject (WIP)</field>
+        <field name="default_code">REJECT-WIP</field>
+        <field name="categ_id" ref="product_category_coal_wip"/>
+        <field name="type">consu</field>
+        <field name="is_storable">True</field>
+        <field name="tracking">lot</field>
+        <field name="uom_id" ref="uom.product_uom_ton"/>
+        <field name="active" eval="True"/>
+        <field name="property_stock_production" ref="coal_operations_community.location_production"/>
+        <!-- FIX: Set Primary Reject Stock as inventory location -->
+        <field name="property_stock_inventory" ref="coal_operations_community.location_primary_reject_stock"/>
+        <field name="description">Reject material from primary washing process.</field>
+    </record>
+
+    <!-- ============================================== -->
+    <!-- 2. FINISHED PRODUCTS – GRADE A                 -->
+    <!-- ============================================== -->
+
+    <record id="product_coal_grade_a_coarse" model="product.template">
+        <field name="name">Clean Coal – Grade A (Coarse)</field>
+        <field name="default_code">GRADE-A-COARSE</field>
+        <field name="categ_id" ref="product_category_coal_finished"/>
+        <field name="type">consu</field>
+        <field name="is_storable">True</field>
+        <field name="tracking">lot</field>
+        <field name="uom_id" ref="uom.product_uom_ton"/>
+        <field name="active" eval="True"/>
+        <field name="property_stock_production" ref="coal_operations_community.location_production"/>
+        <field name="property_stock_inventory" ref="location_fg_grade_a_coarse"/>
+        <field name="description">Washed Premium Grade A Clean Coal – Coarse fraction.</field>
+    </record>
+
+    <record id="product_coal_grade_a_fine" model="product.template">
+        <field name="name">Clean Coal – Grade A (Fine)</field>
+        <field name="default_code">GRADE-A-FINE</field>
+        <field name="categ_id" ref="product_category_coal_finished"/>
+        <field name="type">consu</field>
+        <field name="is_storable">True</field>
+        <field name="tracking">lot</field>
+        <field name="uom_id" ref="uom.product_uom_ton"/>
+        <field name="active" eval="True"/>
+        <field name="property_stock_production" ref="coal_operations_community.location_production"/>
+        <field name="property_stock_inventory" ref="location_fg_grade_a_fine"/>
+        <field name="description">Washed Premium Grade A Clean Coal – Fine fraction.</field>
+    </record>
+
+    <!-- ============================================== -->
+    <!-- 3. FINISHED PRODUCTS – GRADE B                 -->
+    <!-- ============================================== -->
+
+    <record id="product_clean_coal_g2_coarse" model="product.template">
+        <field name="name">Clean Coal – Grade B (Coarse)</field>
+        <field name="default_code">GRADE-B-COARSE</field>
+        <field name="categ_id" ref="product_category_coal_finished"/>
+        <field name="type">consu</field>
+        <field name="is_storable">True</field>
+        <field name="tracking">lot</field>
+        <field name="uom_id" ref="uom.product_uom_ton"/>
+        <field name="active" eval="True"/>
+        <field name="property_stock_production" ref="coal_operations_community.location_production"/>
+        <field name="property_stock_inventory" ref="location_fg_grade_b_coarse"/>
+        <field name="description">Washed Standard Grade B Clean Coal – Coarse fraction.</field>
+    </record>
+
+    <record id="product_clean_coal_g2_fine" model="product.template">
+        <field name="name">Clean Coal – Grade B (Fine)</field>
+        <field name="default_code">GRADE-B-FINE</field>
+        <field name="categ_id" ref="product_category_coal_finished"/>
+        <field name="type">consu</field>
+        <field name="is_storable">True</field>
+        <field name="tracking">lot</field>
+        <field name="uom_id" ref="uom.product_uom_ton"/>
+        <field name="active" eval="True"/>
+        <field name="property_stock_production" ref="coal_operations_community.location_production"/>
+        <field name="property_stock_inventory" ref="location_fg_grade_b_fine"/>
+        <field name="description">Washed Standard Grade B Clean Coal – Fine fraction.</field>
+    </record>
+
+    <!-- ============================================== -->
+    <!-- 4. DISPOSED MATERIAL                           -->
+    <!-- ============================================== -->
+
+    <record id="product_dispose_stock" model="product.template">
+        <field name="name">Dispose Stock</field>
+        <field name="default_code">DISPOSE</field>
+        <field name="categ_id" ref="product_category_coal_disposal"/>
+        <field name="type">consu</field>
+        <field name="is_storable">True</field>
+        <field name="tracking">lot</field>
+        <field name="uom_id" ref="uom.product_uom_ton"/>
+        <field name="active" eval="True"/>
+        <field name="property_stock_production" ref="coal_operations_community.location_production"/>
+        <!-- FIX: Set Disposal Area as the inventory/stock location so Odoo never routes to WH/Stock -->
+        <field name="property_stock_inventory" ref="coal_operations_community.location_disposal_area"/>
+        <field name="description">Final waste material (tailings/shale) for permanent disposal.</field>
+    </record>
+
+
+    <!-- ============================================== -->
+    <!-- 5. CONSUMABLES (DO NOT TOUCH)                  -->
+    <!-- ============================================== -->
+
+    <record id="product_magnetite" model="product.template">
+        <field name="name">Magnetite (Dense Medium)</field>
+        <field name="default_code">MAGNETITE</field>
+        <field name="categ_id" ref="product_category_consumables"/>
+        <field name="type">consu</field>
+        <field name="is_storable">True</field>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="active" eval="True"/>
+        <field name="description">Dense medium used in washing circuit.</field>
+    </record>
+
+    <record id="product_polymer" model="product.template">
+        <field name="name">Polymer (Flocculant)</field>
+        <field name="default_code">POLYMER-FLOC</field>
+        <field name="categ_id" ref="product_category_consumables"/>
+        <field name="type">consu</field>
+        <field name="is_storable">True</field>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="active" eval="True"/>
+        <field name="description">Flocculant used for fine coal and tailings dewatering.</field>
+    </record>
+
+    <record id="product_water" model="product.template">
+        <field name="name">Make-up Process Water</field>
+        <field name="default_code">WATER-MAKEUP</field>
+        <field name="categ_id" ref="product_category_consumables"/>
+        <field name="type">consu</field>
+        <field name="is_storable">True</field>
+        <field name="uom_id" ref="uom.product_uom_litre"/>
+        <field name="active" eval="True"/>
+        <field name="description">Make-up water for plant operations.</field>
+    </record>
+
+    <!-- Legacy / Retired Products -->
+    <record id="product_clean_coal_grade_b" model="product.template">
+        <field name="name">Legacy - Clean Coal Grade B (Recovered)</field>
+        <field name="active" eval="False"/>
+    </record>
+
+    <record id="product_coal_rejects" model="product.template">
+        <field name="name">Rejects (Legacy)</field>
+        <field name="active" eval="False"/>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_coal"/>
+    </record>
+
+
+    </data>
+</odoo>

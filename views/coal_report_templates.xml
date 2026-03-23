@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_coa_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <div class="text-center" style="border-bottom: 2px solid black; margin-bottom: 20px;">
+                        <h2>CERTIFICATE OF ANALYSIS</h2>
+                        <h3><span t-field="doc.name"/></h3>
+                    </div>
+                    
+                    <div class="row" style="margin-bottom: 30px;">
+                        <div class="col-6">
+                            <strong>Product:</strong> <span t-field="doc.product_id.display_name"/><br/>
+                            <strong>Customer:</strong> <span t-field="doc.customer_id.name"/><br/>
+                            <strong>Sample ID:</strong> <span t-field="doc.sample_id.name"/>
+                        </div>
+                        <div class="col-6 text-right">
+                            <strong>Date:</strong> <span t-field="doc.coa_date"/><br/>
+                            <strong>Lot:</strong> <span t-field="doc.lot_id.name"/>
+                        </div>
+                    </div>
+
+                    <table class="table table-bordered table-sm">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Unit</th>
+                                <th>Result</th>
+                                <th>Basis</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Gross Calorific Value (GCV)</td>
+                                <td>kcal/kg</td>
+                                <td><span t-field="doc.gcv_dry"/></td>
+                                <td>Dry basis</td>
+                            </tr>
+                            <tr>
+                                <td>Gross Calorific Value (GCV)</td>
+                                <td>kcal/kg</td>
+                                <td><span t-field="doc.gcv_ad"/></td>
+                                <td>Air-dry basis</td>
+                            </tr>
+                            <tr>
+                                <td>Gross Calorific Value (GCV)</td>
+                                <td>kcal/kg</td>
+                                <td><span t-field="doc.gcv_ar"/></td>
+                                <td>As-received basis</td>
+                            </tr>
+                            <tr style="border-top: 2px solid #dee2e6;">
+                                <td>Total Moisture (M)</td>
+                                <td>wt %</td>
+                                <td><span t-field="doc.total_moisture"/></td>
+                                <td>As-received</td>
+                            </tr>
+                            <tr>
+                                <td>Ash Content</td>
+                                <td>wt %</td>
+                                <td><span t-field="doc.ash_percent"/></td>
+                                <td>Dry basis</td>
+                            </tr>
+                            <tr>
+                                <td>Volatile Matter</td>
+                                <td>wt %</td>
+                                <td><span t-field="doc.volatile_matter"/></td>
+                                <td>Dry basis</td>
+                            </tr>
+                            <tr>
+                                <td>Fixed Carbon (ad)</td>
+                                <td>wt %</td>
+                                <td><span t-field="doc.fixed_carbon_ad"/></td>
+                                <td>Air-dry basis</td>
+                            </tr>
+                            <tr>
+                                <td>Fixed Carbon (ar)</td>
+                                <td>wt %</td>
+                                <td><span t-field="doc.fixed_carbon_ar"/></td>
+                                <td>As-received basis</td>
+                            </tr>
+                            <tr>
+                                <td>Total Sulphur</td>
+                                <td>wt %</td>
+                                <td><span t-field="doc.sulphur_percent"/></td>
+                                <td>Dry basis</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div style="margin-top: 50px;">
+                        <p><strong>Result:</strong> <span t-field="doc.result" class="badge badge-pill badge-info"/></p>
+                        <p><strong>Remarks:</strong> <span t-field="doc.notes"/></p>
+                    </div>
+
+                    <div class="row" style="margin-top: 100px;">
+                        <div class="col-4 text-center">
+                            <div style="border-top: 1px solid black; padding-top: 5px;">Analyst</div>
+                        </div>
+                        <div class="col-4 text-center">
+                        </div>
+                        <div class="col-4 text-center">
+                            <div style="border-top: 1px solid black; padding-top: 5px;">QA Manager / Authorized Signatory</div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

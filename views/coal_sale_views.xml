@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================== -->
+    <!-- SALE ORDER - QUALITY SPECIFICATIONS            -->
+    <!-- ============================================== -->
+
+    <!-- Sale Order Form View Extension -->
+    <record id="view_sale_order_coal_form" model="ir.ui.view">
+        <field name="name">sale.order.coal.form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Add Smart Buttons -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button type="object" name="action_view_gate_passes"
+                        class="oe_stat_button" icon="fa-truck" 
+                        invisible="gate_pass_count == 0">
+                    <field name="gate_pass_count" widget="statinfo" string="Gate Passes"/>
+                </button>
+                <button type="object" name="action_view_coas"
+                        class="oe_stat_button" icon="fa-flask" 
+                        invisible="coa_count == 0">
+                    <field name="coa_count" widget="statinfo" string="COAs"/>
+                </button>
+            </xpath>
+            
+            <!-- Add Quality Specifications Tab -->
+            <xpath expr="//page[@name='other_information']" position="after">
+                <page string="Quality Specifications" name="coal_quality_specs">
+                    <group>
+                        <group string="Transaction Details">
+                            <field name="transaction_type"/>
+                            <field name="agreement_ref"/>
+                            <field name="lab_authority"/>
+                            <field name="delivery_location_id"/>
+                        </group>
+                    </group>
+                    <group string="Guaranteed Quality Parameters (As-Received Basis)">
+                        <group>
+                            <field name="gcv_guaranteed" string="GCV Guaranteed (kcal/kg)"/>
+                            <field name="gcv_typical" string="GCV Typical (kcal/kg)"/>
+                            <field name="ash_guaranteed" string="Ash Max (%)"/>
+                            <field name="moisture_guaranteed" string="Moisture Max (%)"/>
+                        </group>
+                        <group>
+                            <field name="volatile_guaranteed" string="Volatile Max (%)"/>
+                            <field name="sulfur_guaranteed" string="Sulfur Max (%)"/>
+                            <field name="top_size_guaranteed" string="Top Size (mm)"/>
+                        </group>
+                    </group>
+                    <group string="Rejection Limits">
+                        <group>
+                            <field name="gcv_rejection" string="GCV Rejection (Min)"/>
+                            <field name="ash_rejection" string="Ash Rejection (Max %)"/>
+                        </group>
+                        <group>
+                            <div class="text-muted">
+                                <em>If actual quality exceeds rejection limits,
+                                customer may reject the shipment or request price adjustment.</em>
+                            </div>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Sale Order List View - Add Transaction Type -->
+    <record id="view_sale_order_coal_tree" model="ir.ui.view">
+        <field name="name">sale.order.coal.tree</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="before">
+                <field name="transaction_type" optional="hide"/>
+                <field name="agreement_ref" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

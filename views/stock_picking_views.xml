@@ -1,0 +1,264 @@
+<odoo>
+
+    <!-- ============================================== -->
+    <!-- STOCK PICKING - WEIGHBRIDGE & QUALITY          -->
+    <!-- Managed by Warehouse Staff                     -->
+    <!-- ============================================== -->
+
+    <record id="view_picking_form_coal" model="ir.ui.view">
+        <field name="name">stock.picking.form.coal</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            
+            <!-- Quality Status Badge -->
+            <xpath expr="//field[@name='state']" position="before">
+                <field name="quality_status" widget="badge" 
+                       decoration-success="quality_status == 'approved'"
+                       decoration-warning="quality_status == 'pending'"
+                       decoration-danger="quality_status == 'rejected'"
+                       decoration-muted="quality_status == 'no_check'"/>
+                <field name="has_samples" invisible="1"/>
+            </xpath>
+            
+            <!-- Weighbridge & Quality Tab -->
+            <xpath expr="//page[@name='extra']" position="before">
+                <page string="Weighbridge &amp; Quality" name="coal_weighbridge_quality">
+                    
+                    <group>
+                        <!-- Top Information (Gate Pass & ID) -->
+                        <group>
+                            <field name="weighbridge_id" string="Weighbridge Station"/>
+                            <field name="weighbridge_ticket"/>
+                            <field name="material_code"/>
+                        </group>
+                        <group>
+                            <label for="gate_pass_id" string="Linked Gate Pass"/>
+                            <div class="o_row">
+                                <field name="gate_pass_id" readonly="1" force_save="1" 
+                                       style="font-weight: bold; color: #2e7d32;"/>
+                                <button name="action_find_gate_pass" type="object" icon="fa-refresh" 
+                                        class="btn-sm btn-link"
+                                        title="Find Gate Pass based on PO"
+                                        invisible="gate_pass_id"/>
+                            </div>
+                        </group>
+                    </group>
+
+                    <!-- Quality Info (From Lab) -->
+                    <group string="Quality Standard (Approved)" invisible="not lab_analysis_id">
+                        <group>
+                            <field name="lab_analysis_id" readonly="1"/>
+                        </group>
+                        <group col="3">
+                            <field name="x_gcv_ar" string="GCV (AR)" decoration-bf="1"/>
+                            <field name="x_total_moisture" string="TM %" decoration-bf="1"/>
+                            <field name="x_ash_percent" string="Ash %" decoration-bf="1" optional="hide"/>
+                        </group>
+                    </group>
+                    
+                    <group col="3" string="Weight Capture">
+                         <!-- GROSS -->
+                        <group string="Gross Weight">
+                            <label for="first_weight" string="1st Weight (Gross)" 
+                                   invisible="picking_type_code != 'incoming' and not x_is_production_release"/>
+                            <label for="first_weight" string="1st Weight (Tare)" 
+                                   invisible="picking_type_code == 'incoming' or x_is_production_release"/>
+                            <div class="o_row">
+                                <field name="first_weight" class="oe_inline fs-2"/> <span>MT</span>
+                            </div>
+                            <field name="first_weight_time" readonly="1"/>
+                        </group>
+                        
+                        <!-- SAMPLES (Auto-Created) -->
+                        <group string="Samples (Auto)" invisible="picking_type_code not in ('incoming', 'outgoing')">
+                             <field name="sample_ids" widget="many2many_tags" readonly="1" nolabel="1"/>
+                             <field name="x_sample_collected" invisible="1"/>
+                             <div class="text-success small fw-bold" invisible="not x_sample_collected">
+                                 <i class="fa fa-check-circle"/> Sample IS Collected
+                             </div>
+                             <div class="text-warning small fw-bold" invisible="x_sample_collected">
+                                 <i class="fa fa-times-circle"/> Sample NOT Collected
+                             </div>
+                        </group>
+                        
+                         <!-- TARE -->
+                        <group string="Tare Weight">
+                            <label for="second_weight" string="2nd Weight (Tare)" 
+                                   invisible="picking_type_code != 'incoming' and not x_is_production_release"/>
+                            <label for="second_weight" string="2nd Weight (Gross)" 
+                                   invisible="picking_type_code == 'incoming' or x_is_production_release"/>
+                            <div class="o_row">
+                                <field name="second_weight" class="oe_inline fs-2"
+                                       readonly="picking_type_code == 'incoming' and not x_sample_collected"/> <span>MT</span>
+                            </div>
+                            <field name="second_weight_time" readonly="1"/>
+                            
+                            <!-- Lock Message -->
+                            <div class="text-danger small" 
+                                 invisible="picking_type_code != 'incoming' or x_sample_collected">
+                                <i class="fa fa-lock"/> Sample created but not collected. Mark as <b>Collected</b> to edit Tare.
+                            </div>
+                        </group>
+                    </group>
+                    
+                    <!-- NET RESULT -->
+                    <group class="bg-light mt-3">
+                        <group>
+                            <label for="net_weight" string="NET WEIGHT"/>
+                            <div class="o_row">
+                                <field name="net_weight" class="oe_inline fs-1 fw-bold text-success"/> <span>MT</span>
+                            </div>
+                        </group>
+                        <group>
+                             <field name="coa_id" invisible="picking_type_code != 'outgoing'"/>
+                        </group>
+                    </group>
+
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- TREE VIEW: ADD GATE PASS COLUMN + INVENTORY FIX -->
+    <record id="view_picking_tree_coal" model="ir.ui.view">
+        <field name="name">stock.picking.tree.coal</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="arch" type="xml">
+            <!-- INVENTORY FIX: DISABLE CUSTOM JS CLASS THAT CAUSES CRASH -->
+            <xpath expr="//tree|//list" position="attributes">
+                <attribute name="js_class"></attribute>
+            </xpath>
+            <!-- ADD GATE PASS COLUMN FIRST -->
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="gate_pass_id" string="Gate Pass" widget="many2one"/>
+                <button name="action_find_gate_pass" type="object" icon="fa-refresh" 
+                        class="btn-link" title="Refresh/Link Gate Pass"
+                        invisible="gate_pass_id"/>
+            </xpath>
+            <!-- ENSURE STATE IS PROMINENT -->
+            <xpath expr="//field[@name='state']" position="attributes">
+                <attribute name="widget">badge</attribute>
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <!-- WEIGHBRIDGE OVERVIEW COLUMNS -->
+            <xpath expr="//field[@name='state']" position="after">
+                <field name="weighbridge_ticket" optional="show"/>
+                <field name="net_weight" string="Net (MT)" sum="Total Net" optional="show" 
+                       decoration-bf="1" decoration-success="net_weight > 0"/>
+                <field name="first_weight" string="1st Wt" optional="hide"/>
+                <field name="second_weight" string="2nd Wt" optional="hide"/>
+                <field name="x_is_production_release" string="Prod." optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- SEARCH VIEW: SEARCH BY GATE PASS -->
+    <record id="view_picking_internal_search_coal" model="ir.ui.view">
+        <field name="name">stock.picking.search.coal</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="gate_pass_id" string="Gate Pass Number"/>
+                <field name="weighbridge_ticket" string="Ticket Number"/>
+            </xpath>
+            <xpath expr="//filter[@name='origin']" position="after">
+                <separator/>
+                <filter string="Has Gate Pass" name="has_gate_pass" domain="[('gate_pass_id', '!=', False)]"/>
+                <filter string="To Weigh" name="to_weigh" domain="[('first_weight', '>', 0), ('second_weight', '=', 0), ('state', 'not in', ['done', 'cancel'])]"/>
+                <filter string="Production Release" name="prod_release" domain="[('x_is_production_release', '=', True)]"/>
+                <filter string="Pending QC" name="pending_qc" domain="[('quality_status', '=', 'pending')]"/>
+                <separator/>
+                <filter string="Gate Pass" name="group_by_gate_pass" context="{'group_by':'gate_pass_id'}"/>
+                <filter string="Quality Status" name="group_by_quality" context="{'group_by':'quality_status'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ============================================== -->
+    <!-- INVENTORY FIXES (MERGED FROM REPAIR FILE)      -->
+    <!-- ============================================== -->
+
+    <!-- Fix Inventory Overview (Kanban) -->
+    <record id="view_stock_picking_type_kanban_coal_fix" model="ir.ui.view">
+        <field name="name">stock.picking.type.kanban.coal.fix</field>
+        <field name="model">stock.picking.type</field>
+        <field name="inherit_id" ref="stock.stock_picking_type_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="js_class">stock_dashboard_kanban</attribute>
+            </xpath>
+            <xpath expr="//field[@name='kanban_dashboard_graph']" position="attributes">
+                <attribute name="invisible">0</attribute>
+            </xpath>
+            <xpath expr="//kanban" position="inside">
+                <field name="count_picking_to_weigh"/>
+            </xpath>
+            <!-- Add to right-side links in Odoo 19 structure -->
+            <xpath expr="//div[hasclass('stock-overview-links')]" position="inside">
+                <div t-if="record.count_picking_to_weigh.raw_value > 0" class="row">
+                    <a class="col-8 offset-4 pe-0 text-truncate" name="get_action_picking_tree_to_weigh" type="object">
+                        <div class="row">
+                            <span class="col-6">To Weigh</span>
+                            <field class="col-2 text-end" name="count_picking_to_weigh"/>
+                        </div>
+                    </a>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Fix Inventory Report List (Physical Inventory/Locations) -->
+    <record id="view_stock_quant_tree_editable_coal_fix" model="ir.ui.view">
+        <field name="name">stock.quant.tree.editable.coal.fix</field>
+        <field name="model">stock.quant</field>
+        <field name="inherit_id" ref="stock.view_stock_quant_tree_editable"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="js_class"></attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_stock_quant_tree_inventory_editable_coal_fix" model="ir.ui.view">
+        <field name="name">stock.quant.inventory.list.editable.coal.fix</field>
+        <field name="model">stock.quant</field>
+        <field name="inherit_id" ref="stock.view_stock_quant_tree_inventory_editable"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="js_class"></attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_stock_quant_tree_coal_fix" model="ir.ui.view">
+        <field name="name">stock.quant.tree.coal.fix</field>
+        <field name="model">stock.quant</field>
+        <field name="inherit_id" ref="stock.view_stock_quant_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="js_class"></attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Fix Reordering Rules List -->
+    <record id="view_warehouse_orderpoint_tree_editable_coal_fix" model="ir.ui.view">
+        <field name="name">stock.warehouse.orderpoint.list.editable.coal.fix</field>
+        <field name="model">stock.warehouse.orderpoint</field>
+        <field name="inherit_id" ref="stock.view_warehouse_orderpoint_tree_editable"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="js_class"></attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Restore Inventory Overview as default -->
+    <record id="stock.stock_picking_type_action" model="ir.actions.act_window">
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+</odoo>

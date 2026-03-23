@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!--  COAL WEIGHBRIDGE — Views, Actions & Menu              -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+
+    <!-- ── TREE VIEW ── -->
+    <record id="view_coal_weighbridge_tree" model="ir.ui.view">
+        <field name="name">coal.weighbridge.tree</field>
+        <field name="model">coal.weighbridge</field>
+        <field name="arch" type="xml">
+            <list string="Weighbridge Records"
+                  decoration-success="state == 'done'"
+                  decoration-muted="state == 'draft'">
+                <field name="name"/>
+                <field name="production_id"/>
+                <field name="product_grade"/>
+                <field name="date"/>
+                <field name="operator_id"/>
+                <field name="total_net_weight" sum="Total"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ── FORM VIEW ── -->
+    <record id="view_coal_weighbridge_form" model="ir.ui.view">
+        <field name="name">coal.weighbridge.form</field>
+        <field name="model">coal.weighbridge</field>
+        <field name="arch" type="xml">
+            <form string="Weighbridge Record">
+                <header>
+                    <button name="action_confirm"
+                            string="✅ Confirm Weights"
+                            type="object"
+                            invisible="state != 'draft'"
+                            class="btn-primary"/>
+                    <button name="action_reset_draft"
+                            string="↩ Reset to Draft"
+                            type="object"
+                            invisible="state != 'done'"
+                            class="btn-secondary"
+                            groups="base.group_erp_manager"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Weighbridge Info">
+                            <field name="production_id"
+                                   readonly="state != 'draft'"
+                                   options="{'no_create': True}"/>
+                            <field name="product_grade"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="operator_id" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Summary">
+                            <field name="total_net_weight"
+                                   readonly="1"
+                                   widget="float"
+                                   options="{'digits': [12, 3]}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Product Weights" name="weights">
+                            <field name="line_ids"
+                                   readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="product_type"/>
+                                    <field name="vehicle_number" optional="show"/>
+                                    <field name="gross_weight"/>
+                                    <field name="tare_weight"/>
+                                    <field name="net_weight"
+                                           decoration-success="net_weight > 0"
+                                           decoration-danger="net_weight == 0"/>
+                                    <field name="lot_id" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes"
+                                   placeholder="Additional notes about this weighbridge session..."
+                                   readonly="state != 'draft'"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- ── SEARCH VIEW ── -->
+    <record id="view_coal_weighbridge_search" model="ir.ui.view">
+        <field name="name">coal.weighbridge.search</field>
+        <field name="model">coal.weighbridge</field>
+        <field name="arch" type="xml">
+            <search string="Search Weighbridge">
+                <field name="name"/>
+                <field name="production_id"/>
+                <field name="operator_id"/>
+                <filter name="filter_draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="filter_done" string="Recorded" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter name="filter_date" string="Date" date="date"/>
+                <group>
+                    <filter name="group_production" string="Manufacturing Order" domain="[]" context="{'group_by': 'production_id'}"/>
+                    <filter name="group_operator" string="Operator" domain="[]" context="{'group_by': 'operator_id'}"/>
+                    <filter name="group_state" string="Status" domain="[]" context="{'group_by': 'state'}"/>
+                    <filter name="group_date" string="Date" domain="[]" context="{'group_by': 'date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ── ACTION ── -->
+    <record id="action_coal_weighbridge" model="ir.actions.act_window">
+        <field name="name">Weighbridge</field>
+        <field name="res_model">coal.weighbridge</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_coal_weighbridge_search"/>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new Weighbridge Record
+            </p>
+            <p>
+                Record gross and tare weights for manufactured products.
+                The net weight will be used when producing on the Manufacturing Order.
+            </p>
+        </field>
+    </record>
+
+</odoo>

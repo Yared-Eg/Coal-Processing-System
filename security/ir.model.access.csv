@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_coal_gate_pass_user,coal.gate.pass.user,model_coal_gate_pass,base.group_user,1,1,1,1
+access_coal_sample_user,coal.sample.user,model_coal_sample,base.group_user,1,1,1,1
+access_coal_lab_analysis_user,coal.lab.analysis.user,model_coal_lab_analysis,base.group_user,1,1,1,1
+access_coal_coa_user,coal.coa.user,model_coal_coa,base.group_user,1,1,1,1
+access_coal_quality_spec_user,coal.quality.spec.user,model_coal_quality_spec,base.group_user,1,0,0,0
+access_coal_quality_spec_manager,coal.quality.spec.manager,model_coal_quality_spec,coal_operations_community.group_coal_qa_manager,1,1,1,1
+access_coal_quality_result_user,coal.quality.result.user,model_coal_quality_result,base.group_user,1,1,1,0
+access_coal_quality_result_manager,coal.quality.result.manager,model_coal_quality_result,coal_operations_community.group_coal_qa_manager,1,1,1,1
+access_coal_weighbridge_user,coal.weighbridge.user,model_coal_weighbridge,base.group_user,1,1,1,1
+access_coal_weighbridge_line_user,coal.weighbridge.line.user,model_coal_weighbridge_line,base.group_user,1,1,1,1

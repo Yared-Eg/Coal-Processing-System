@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- SEARCH VIEW: HIDE STAGING PICKINGS BY DEFAULT -->
+    <record id="view_picking_internal_search_coal_staging" model="ir.ui.view">
+        <field name="name">stock.picking.search.coal.staging</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='starred']" position="after">
+                <separator/>
+                <filter string="Final Releases Only" name="filter_final_releases" 
+                        domain="['|', ('x_is_production_release', '=', True), ('picking_type_code', '!=', 'internal')]"/>
+                <filter string="Hide Staging" name="filter_hide_staging" 
+                        domain="[('origin', 'not like', 'QC Approval:')]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- SEARCH VIEW: HIDE STAGING MOVES BY DEFAULT -->
+    <record id="view_move_search_coal_staging" model="ir.ui.view">
+        <field name="name">stock.move.search.coal.staging</field>
+        <field name="model">stock.move</field>
+        <field name="inherit_id" ref="stock.view_move_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='ready']" position="after">
+                <separator/>
+                <filter string="Clean View (No Staging)" name="filter_clean_view" 
+                        domain="['|', ('picking_id.x_is_production_release', '=', True), ('origin', 'not like', 'QC Approval:')]"/>
+            </xpath>
+        </field>
+    </record>
+    <!-- 1. Fix Inventory Overview (Kanban) -->
+    <record id="view_stock_picking_type_kanban_coal_fix" model="ir.ui.view">
+        <field name="name">stock.picking.type.kanban.coal.fix</field>
+        <field name="model">stock.picking.type</field>
+        <field name="inherit_id" ref="stock.stock_picking_type_kanban"/>
+        <field name="arch" type="xml">
+            <!-- Restored Dashboard logic -->
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="js_class">stock_dashboard_kanban</attribute>
+            </xpath>
+            <xpath expr="//field[@name='kanban_dashboard_graph']" position="attributes">
+                <attribute name="invisible">0</attribute>
+            </xpath>
+
+
+        </field>
+    </record>
+
+    <!-- 2. Fix Stock Picking List View -->
+    <record id="view_picking_tree_coal_fix" model="ir.ui.view">
+        <field name="name">stock.picking.tree.coal.fix</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="js_class"></attribute>
+            </xpath>
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="gate_pass_id" optional="show" widget="many2one"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 3. Fix Inventory Report List (Physical Inventory/Locations) -->
+    <record id="view_stock_quant_tree_editable_coal_fix" model="ir.ui.view">
+        <field name="name">stock.quant.tree.editable.coal.fix</field>
+        <field name="model">stock.quant</field>
+        <field name="inherit_id" ref="stock.view_stock_quant_tree_editable"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="js_class"></attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_stock_quant_tree_inventory_editable_coal_fix" model="ir.ui.view">
+        <field name="name">stock.quant.inventory.list.editable.coal.fix</field>
+        <field name="model">stock.quant</field>
+        <field name="inherit_id" ref="stock.view_stock_quant_tree_inventory_editable"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="js_class"></attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_stock_quant_tree_coal_fix" model="ir.ui.view">
+        <field name="name">stock.quant.tree.coal.fix</field>
+        <field name="model">stock.quant</field>
+        <field name="inherit_id" ref="stock.view_stock_quant_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="js_class"></attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 4. Fix Reordering Rules List -->
+    <record id="view_warehouse_orderpoint_tree_editable_coal_fix" model="ir.ui.view">
+        <field name="name">stock.warehouse.orderpoint.list.editable.coal.fix</field>
+        <field name="model">stock.warehouse.orderpoint</field>
+        <field name="inherit_id" ref="stock.view_warehouse_orderpoint_tree_editable"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="js_class"></attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 5. Restore Inventory Overview as default but keep charts hidden for safety -->
+    <record id="stock.stock_picking_type_action" model="ir.actions.act_window">
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+
+
+    <!-- 6. Ensure "Quality Passed" MOs are visible in "To Do" -->
+    <!-- Commented out for Odoo 19 Compatibility (Moved/Renamed Actions) -->
+    <!--
+    <record id="mrp.mrp_production_action_picking_type" model="ir.actions.act_window">
+        <field name="context">{'search_default_filter_to_do': 1, 'default_x_qc_state': 'pending'}</field>
+    </record>
+
+    <record id="mrp.mrp_production_action" model="ir.actions.act_window">
+        <field name="context">{'search_default_filter_to_do': 1, 'default_x_qc_state': 'pending'}</field>
+    </record>
+    -->
+</odoo>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================== -->
+    <!-- COAL OPERATIONS SECURITY GROUPS                -->
+    <!-- Community Edition Compatible                   -->
+    <!-- ============================================== -->
+
+    <!-- ============================================== -->
+    <!-- COAL QUALITY CONTROL GROUPS                    -->
+    <!-- ============================================== -->
+
+    <!-- Lab Reporting Officer - Basic Quality User -->
+    <record id="group_coal_lab_officer" model="res.groups">
+        <field name="name">Coal Lab Reporting Officer</field>
+        <field name="comment">Can enter lab measurements, sampling data, and quality test results.</field>
+    </record>
+
+    <!-- QC Unit Head - Quality Checks & Sampling -->
+    <record id="group_coal_qc_head" model="res.groups">
+        <field name="name">Coal QC Unit Head</field>
+        <field name="implied_ids" eval="[(4, ref('group_coal_lab_officer'))]"/>
+        <field name="comment">Supervises intake and sampling checks. Has Lab Officer permissions plus approval rights.</field>
+    </record>
+
+    <!-- QA Officer (Alias for compatibility) -->
+    <record id="group_coal_qa_officer" model="res.groups">
+        <field name="name">Coal QA Officer</field>
+        <field name="implied_ids" eval="[(4, ref('group_coal_lab_officer'))]"/>
+        <field name="comment">Quality assurance officer with lab and approval permissions.</field>
+    </record>
+
+    <!-- QA Department Head - Quality Manager -->
+    <record id="group_coal_qa_manager" model="res.groups">
+        <field name="name">Coal QA Department Head</field>
+        <field name="implied_ids" eval="[(4, ref('group_coal_qc_head')), (4, ref('group_coal_qa_officer'))]"/>
+        <field name="comment">Final quality approvals, alerts management, grading disputes. Full quality control access.</field>
+    </record>
+
+    <!-- ============================================== -->
+    <!-- OPERATIONS & INVENTORY GROUPS                  -->
+    <!-- ============================================== -->
+
+    <!-- Weighbridge Operator -->
+    <record id="group_coal_weighbridge" model="res.groups">
+        <field name="name">Coal Weighbridge Operator</field>
+        <field name="comment">Records truck weights, tickets, and dispatches. Basic inventory access.</field>
+    </record>
+
+    <!-- Yard/Store Clerk -->
+    <record id="group_coal_yard_clerk" model="res.groups">
+        <field name="name">Coal Yard/Store Clerk</field>
+        <field name="implied_ids" eval="[(4, ref('group_coal_weighbridge'))]"/>
+        <field name="comment">Handles receipts, gate passes, GRN. Has weighbridge permissions plus purchase access.</field>
+    </record>
+
+    <!-- Inventory Manager -->
+    <record id="group_coal_inventory_manager" model="res.groups">
+        <field name="name">Coal Inventory Manager</field>
+        <field name="implied_ids" eval="[(4, ref('group_coal_yard_clerk'))]"/>
+        <field name="comment">Final dispatch approval, transfers, scrap management. Full inventory control.</field>
+    </record>
+
+    <!-- ============================================== -->
+    <!-- PRODUCTION GROUPS                              -->
+    <!-- ============================================== -->
+
+    <!-- Production Operator -->
+    <record id="group_coal_production_operator" model="res.groups">
+        <field name="name">Coal Production Operator</field>
+        <field name="comment">Runs Work Orders, operates washing plant equipment, records production data.</field>
+    </record>
+
+    <!-- Production Manager (The "Admin" group for this module) -->
+    <record id="group_coal_production_manager" model="res.groups">
+        <field name="name">Coal Production Manager</field>
+        <field name="implied_ids" eval="[(4, ref('group_coal_production_operator')), (4, ref('group_coal_qa_manager')), (4, ref('group_coal_inventory_manager')), (4, ref('base.group_erp_manager'))]"/>
+        <field name="comment">Full control over MOs, WOs, production, quality, and inventory. Plant-wide management access.</field>
+    </record>
+
+    <!-- ============================================== -->
+    <!-- SALES GROUP                                    -->
+    <!-- ============================================== -->
+
+    <!-- Sales Person -->
+    <record id="group_coal_sales" model="res.groups">
+        <field name="name">Coal Sales Person</field>
+        <field name="comment">Creates Sales Orders, manages customer dispatches, views deliveries.</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- VENDORS -->
+    
+    <!-- 1. Adola Mineral & Agri -->
+    <record id="partner_adola_mineral" model="res.partner">
+        <field name="name">Adola Mineral &amp; Agri</field>
+        <field name="company_type">company</field>
+        <field name="supplier_rank">1</field>
+        <field name="vat">84661512</field>
+        <field name="street">ደቡብ ኢትዮጵያ፣ ወላይታ ዞን፣ ኪንዶ ዲዳዮ ቀበሌ ሀላሌ 01 የቤ.ቁ. አዲስ</field>
+        <field name="phone">990951983</field>
+        <field name="country_id" ref="base.et"/>
+        <field name="comment">License Number: Not Specified</field>
+    </record>
+
+    <!-- 2. GS Coal Digging and Trade P.L.C. -->
+    <record id="partner_gs_coal" model="res.partner">
+        <field name="name">GS Coal Digging and Trade P.L.C. (ጂኤስ ኮል ቁፋሮ እና ንግድ)</field>
+        <field name="company_type">company</field>
+        <field name="supplier_rank">1</field>
+        <field name="vat">74233096</field>
+        <field name="street">Bole, Woreda 03</field>
+        <field name="city">Addis Ababa</field>
+        <field name="phone">911234343</field>
+        <field name="country_id" ref="base.et"/>
+        <field name="comment">Contact Person: W/ro Samira Abdella (ወ/ሮ ሰሚራ አብደላ መሐመድ) | License Number: Not Specified</field>
+    </record>
+    <!-- Individual Contact for GS -->
+    <record id="partner_gs_coal_manager" model="res.partner">
+        <field name="name">W/ro Samira Abdella (ወ/ሮ ሰሚራ አብደላ መሐመድ)</field>
+        <field name="parent_id" ref="partner_gs_coal"/>
+        <field name="type">contact</field>
+        <field name="function">Manager</field>
+        <field name="phone">911234343</field>
+    </record>
+
+    <!-- 3. Ketoran Dawro Mining P.L.C. -->
+    <record id="partner_ketoran_mining" model="res.partner">
+        <field name="name">Ketoran Dawro Mining P.L.C. (ኬቶራን ዳውሮ ማይኒንግ)</field>
+        <field name="company_type">company</field>
+        <field name="supplier_rank">1</field>
+        <field name="vat">77571351</field>
+        <field name="street">Tarcha Kebele 01</field>
+        <field name="city">Dawuro Zone</field>
+        <field name="phone">930076088</field>
+        <field name="country_id" ref="base.et"/>
+        <field name="comment">Contact Person: Ato Nesibu Terfasa (አቶ ነሲቡ ተርፋሳ) | License Number: Not Specified</field>
+    </record>
+    <!-- Individual Contact for Ketoran -->
+    <record id="partner_ketoran_manager" model="res.partner">
+        <field name="name">Ato Nesibu Terfasa (አቶ ነሲቡ ተርፋሳ)</field>
+        <field name="parent_id" ref="partner_ketoran_mining"/>
+        <field name="type">contact</field>
+        <field name="function">Manager</field>
+        <field name="phone">930076088</field>
+    </record>
+
+    <!-- 4. Abrhot Trading P.L.C. -->
+    <record id="partner_abrhot_trading" model="res.partner">
+        <field name="name">Abrhot Trading P.L.C. (አብርሆት ትሬዲንግ)</field>
+        <field name="company_type">company</field>
+        <field name="supplier_rank">1</field>
+        <field name="vat">74336021</field>
+        <field name="street">Kirkos, Woreda 02</field>
+        <field name="city">Addis Ababa</field>
+        <field name="phone">965000888</field>
+        <field name="ref">KK/AA/2/14/706/6834835/2013</field>
+        <field name="country_id" ref="base.et"/>
+        <field name="comment">Contact Person: Ato Behailu Teshome (አቶ በሀይሉ ተሾመ ታደሰ) | License Number: KK/AA/2/14/706/6834835/2013</field>
+    </record>
+    <!-- Individual Contact for Abrhot -->
+    <record id="partner_abrhot_manager" model="res.partner">
+        <field name="name">Ato Behailu Teshome (አቶ በሀይሉ ተሾመ ታደሰ)</field>
+        <field name="parent_id" ref="partner_abrhot_trading"/>
+        <field name="type">contact</field>
+        <field name="function">Manager</field>
+        <field name="phone">965000888</field>
+    </record>
+
+    <!-- 5. Wedajnet Mining Work -->
+    <record id="partner_wedajnet_mining" model="res.partner">
+        <field name="name">Wedajnet Mining Work (ወዳጅነት የማዕድን ስራ)</field>
+        <field name="company_type">company</field>
+        <field name="supplier_rank">1</field>
+        <field name="vat">94825076</field>
+        <field name="street">Gono Woreda</field>
+        <field name="city">Dawuro Zone</field>
+        <field name="phone">911227943</field>
+        <field name="country_id" ref="base.et"/>
+        <field name="comment">Contact Person: Ato Besha’a Mamo (አቶ በሻኣ ማሞ) | License Number: Not Specified</field>
+    </record>
+    <!-- Individual Contact for Wedajnet -->
+    <record id="partner_wedajnet_manager" model="res.partner">
+        <field name="name">Ato Besha’a Mamo (አቶ በሻኣ ማሞ)</field>
+        <field name="parent_id" ref="partner_wedajnet_mining"/>
+        <field name="type">contact</field>
+        <field name="function">Manager</field>
+        <field name="phone">911227943</field>
+    </record>
+
+    <!-- 6. Anthracite Mining and Quarrying -->
+    <record id="partner_anthracite_mining" model="res.partner">
+        <field name="name">Anthracite Mining and Quarrying (አንትራሳይት ማይኒንግ)</field>
+        <field name="company_type">company</field>
+        <field name="supplier_rank">1</field>
+        <field name="vat">90087911</field>
+        <field name="street">Kirkos, Woreda 09</field>
+        <field name="city">Addis Ababa</field>
+        <field name="phone">911865432</field>
+        <field name="ref">KK/AA/2/0024200/2016</field>
+        <field name="country_id" ref="base.et"/>
+        <field name="comment">Contact Person: W/ro Zamzam Maru (ወ/ሮ ዘምዘም ማሩ ኢብራሂም) | License Number: KK/AA/2/0024200/2016</field>
+    </record>
+    <!-- Individual Contact for Anthracite -->
+    <record id="partner_anthracite_manager" model="res.partner">
+        <field name="name">W/ro Zamzam Maru (ወ/ሮ ዘምዘም ማሩ ኢብራሂም)</field>
+        <field name="parent_id" ref="partner_anthracite_mining"/>
+        <field name="type">contact</field>
+        <field name="function">Manager</field>
+        <field name="phone">911865432</field>
+    </record>
+
+    <!-- CUSTOMERS -->
+    <record id="partner_dangote_cement" model="res.partner">
+        <field name="name">Dangote Cement Ethiopia P.L.C.</field>
+        <field name="company_type">company</field>
+        <field name="customer_rank">1</field>
+        <field name="street">Mugher</field>
+        <field name="city">Addis Ababa</field>
+        <field name="country_id" ref="base.et"/>
+    </record>
+</odoo>

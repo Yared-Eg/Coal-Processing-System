@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Actions -->
+    <record id="action_coal_config_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'module': 'coal_operations_community'}</field>
+    </record>
+
+    <!-- Menus -->
+    <menuitem id="menu_coal_config" 
+              name="Configuration" 
+              parent="menu_coal_root" 
+              sequence="100"/>
+              
+    <menuitem id="menu_coal_settings" 
+              name="Settings" 
+              parent="menu_coal_config" 
+              action="action_coal_config_settings" 
+              sequence="1"/>
+</odoo>

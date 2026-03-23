@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        =====================================================
+        BILL OF MATERIALS - MANAGED VIA ODOO UI ONLY
+        =====================================================
+        All BoM records have been removed from this file.
+
+        Reason: Hardcoded BoM data was overwriting manually
+        configured yield ratios, by-products, and component
+        quantities every time the module was upgraded (-u).
+
+        How to manage BoMs:
+        - Go to Manufacturing > Configuration > Bills of Materials
+        - Create / Edit BoMs directly in the Odoo interface
+        - Changes made in the UI will NEVER be reset by upgrades
+
+        DO NOT add <record> entries back to this file.
+        =====================================================
+    -->
+</odoo>

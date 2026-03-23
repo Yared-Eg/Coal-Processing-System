@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Ensure new operation type is created correctly -->
+
+    <!-- Register Production Location XML ID (Virtual/Production, usage=production) -->
+    <record id="location_production" model="stock.location" forcecreate="0">
+        <field name="name">Production</field>
+        <field name="usage">production</field>
+    </record>
+
+    <!-- 2. Add Finished Goods Receipt -->
+    <record id="picking_type_finished_goods_receipt" model="stock.picking.type">
+        <field name="name">Finished Goods Receipt</field>
+        <field name="active">True</field>
+        <field name="code">internal</field>
+        <field name="warehouse_id" ref="stock.warehouse0"/>
+        <field name="sequence_code">FGR</field>
+        <field name="show_operations">True</field>
+        <field name="use_create_lots">True</field>
+        <field name="use_existing_lots">True</field>
+        <!-- Source: FG Quarantine (Wait area), Dest: WH/Stock (Release) -->
+        <field name="default_location_src_id" ref="location_fg_quarantine"/>
+        <field name="default_location_dest_id" ref="stock.stock_location_stock"/>
+    </record>
+
+</odoo>
